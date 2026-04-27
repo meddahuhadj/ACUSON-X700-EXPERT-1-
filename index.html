@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SIEMENS Acuson X700 Expert - Assistant vocal pour échographe">
+  <meta name="theme-color" content="#0066aa">
+  <title>SIEMENS Acuson X700 EXPERT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#0c0e12;--bg-pattern-1:rgba(0,102,170,.04);--bg-pattern-2:rgba(0,153,204,.03);
+      --grid-line:rgba(0,102,170,.02);--surface:#161a22;--surface-2:#1e2330;--surface-3:#252b3a;
+      --accent:#0066aa;--accent-glow:#0088dd;--accent-dark:#004477;
+      --accent-bg:rgba(0,102,170,.08);--accent-bg-hover:rgba(0,102,170,.15);
+      --danger:#ef4444;--danger-bg:rgba(239,68,68,.08);--danger-bg-hover:rgba(239,68,68,.15);
+      --success:#22c55e;--success-bg:rgba(34,197,94,.15);--warning:#f59e0b;--info:#3b82f6;
+      --info-bg:rgba(59,130,246,.08);--text-primary:#e8eaed;--text-secondary:#9ca3af;
+      --text-muted:#6b7280;--border:rgba(0,102,170,.12);--border-active:rgba(0,102,170,.35);
+      --border-light:rgba(255,255,255,.06);--overlay-bg:rgba(12,14,18,.88);
+      --dialog-bg:linear-gradient(160deg,#161a22,#1e2330);
+      --scrollbar-thumb:rgba(0,102,170,.25);
+      --bubble-user-bg:linear-gradient(135deg,rgba(59,130,246,.18),rgba(59,130,246,.08));
+      --bubble-user-border:rgba(59,130,246,.25);
+      --bubble-agent-bg:linear-gradient(135deg,rgba(0,102,170,.12),rgba(0,102,170,.06));
+      --bubble-agent-border:rgba(0,102,170,.18);
+      --safety-bg:rgba(239,68,68,.06);--safety-border:rgba(239,68,68,.18);--safety-text:#f87171;
+      --logo-shadow:rgba(0,102,170,.3);--btn-shadow:rgba(0,0,0,.4);--toast-shadow:rgba(0,0,0,.3);
+      --copy-btn-bg:rgba(0,0,0,.35);--copy-btn-hover-bg:rgba(0,0,0,.55);
+      --editor-bg:#0d1117;--editor-line:#161b22;--editor-gutter:#21262d;
+      --editor-keyword:#ff7b72;--editor-string:#a5d6ff;--editor-comment:#8b949e;
+      --editor-number:#79c0ff;--editor-function:#d2a8ff;--editor-type:#ffa657;
+      --tab-active-bg:rgba(0,102,170,.1);--panel-header-bg:rgba(0,102,170,.05);
+      --card-hover-border:rgba(0,102,170,.25);--io-on:#22c55e;--io-off:#6b7280;
+      --sim-on:rgba(34,197,94,.15);--sim-off:rgba(107,114,128,.1);
+      --gold:#d4a017;--gold-bg:rgba(212,160,23,.1);
+      --medical:#00a0dc;--medical-bg:rgba(0,160,220,.1);
+    }
+    [data-theme="light"]{
+      --bg:#f0f2f5;--bg-pattern-1:rgba(0,102,170,.03);--bg-pattern-2:rgba(0,153,204,.02);
+      --grid-line:rgba(0,102,170,.04);--surface:#ffffff;--surface-2:#f5f6f8;--surface-3:#ebedf0;
+      --accent:#005599;--accent-glow:#0077bb;--accent-dark:#003355;
+      --accent-bg:rgba(0,85,153,.07);--accent-bg-hover:rgba(0,85,153,.13);
+      --danger:#dc2626;--danger-bg:rgba(220,38,38,.06);--danger-bg-hover:rgba(220,38,38,.12);
+      --success:#16a34a;--success-bg:rgba(22,163,74,.1);--warning:#d97706;--info:#2563eb;
+      --info-bg:rgba(37,99,235,.06);--text-primary:#1a1d23;--text-secondary:#5a5f6b;
+      --text-muted:#8b8f9a;--border:rgba(0,85,153,.15);--border-active:rgba(0,85,153,.4);
+      --border-light:rgba(0,0,0,.07);--overlay-bg:rgba(240,242,245,.92);
+      --dialog-bg:linear-gradient(160deg,#ffffff,#f5f6f8);
+      --scrollbar-thumb:rgba(0,85,153,.2);
+      --bubble-user-bg:linear-gradient(135deg,rgba(37,99,235,.1),rgba(37,99,235,.04));
+      --bubble-user-border:rgba(37,99,235,.2);
+      --bubble-agent-bg:linear-gradient(135deg,rgba(0,85,153,.08),rgba(0,85,153,.03));
+      --bubble-agent-border:rgba(0,85,153,.15);
+      --safety-bg:rgba(220,38,38,.05);--safety-border:rgba(220,38,38,.15);--safety-text:#dc2626;
+      --logo-shadow:rgba(0,85,153,.2);--btn-shadow:rgba(0,0,0,.15);--toast-shadow:rgba(0,0,0,.1);
+      --copy-btn-bg:rgba(0,0,0,.08);--copy-btn-hover-bg:rgba(0,0,0,.15);
+      --editor-bg:#fafbfc;--editor-line:#f6f8fa;--editor-gutter:#e8ecf0;
+      --editor-keyword:#cf222e;--editor-string:#0a3069;--editor-comment:#6e7781;
+      --editor-number:#0550ae;--editor-function:#8250df;--editor-type:#953800;
+      --tab-active-bg:rgba(0,85,153,.08);--panel-header-bg:rgba(0,85,153,.04);
+      --card-hover-border:rgba(0,85,153,.3);--io-on:#16a34a;--io-off:#8b8f9a;
+      --sim-on:rgba(22,163,74,.1);--sim-off:rgba(139,143,154,.08);
+      --gold:#b8860b;--gold-bg:rgba(184,134,11,.08);
+      --medical:#0088bb;--medical-bg:rgba(0,136,187,.08);
+    }
+    body{
+      font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text-primary);
+      min-height:100vh;overflow-x:hidden;transition:background .4s,color .3s;
+      background-image:
+        radial-gradient(ellipse at 10% 90%,var(--bg-pattern-1) 0%,transparent 50%),
+        radial-gradient(ellipse at 90% 10%,var(--bg-pattern-2) 0%,transparent 50%),
+        repeating-linear-gradient(0deg,transparent,transparent 49px,var(--grid-line) 50px),
+        repeating-linear-gradient(90deg,transparent,transparent 49px,var(--grid-line) 50px);
+    }
+    .container{max-width:1440px;margin:0 auto;padding:.75rem 1rem;min-height:100vh;display:flex;flex-direction:column}
+
+    /* HEADER */
+    header{display:flex;justify-content:space-between;align-items:center;padding:.75rem 0;margin-bottom:.75rem;border-bottom:1px solid var(--border)}
+    .logo-container{display:flex;align-items:center;gap:.85rem}
+    .plc-logo{
+      width:52px;height:52px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+      border-radius:10px;display:flex;align-items:center;justify-content:center;
+      font-weight:900;font-size:1rem;color:#fff;font-family:'JetBrains Mono',monospace;
+      box-shadow:0 4px 20px var(--logo-shadow);position:relative;overflow:hidden;
+      border:1px solid rgba(0,136,187,.3);transition:box-shadow .3s;
+    }
+    .plc-logo::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+      background:linear-gradient(45deg,transparent 40%,rgba(255,255,255,.12) 50%,transparent 60%);
+      animation:logo-shine 4s infinite}
+    @keyframes logo-shine{0%{transform:translateX(-100%) rotate(45deg)}100%{transform:translateX(100%) rotate(45deg)}}
+    h1{font-size:1.45rem;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+    h1 .orgapak{background:linear-gradient(to right,var(--accent),var(--accent-glow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    h1 .model{background:linear-gradient(to right,var(--medical),#00c4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    h1 .expert{color:var(--text-muted);-webkit-text-fill-color:var(--text-muted)}
+    .subtitle{color:var(--text-muted);font-size:.72rem;letter-spacing:.05em;font-family:'JetBrains Mono',monospace}
+    .header-right{display:flex;align-items:center;gap:.75rem}
+
+    /* THEME TOGGLE */
+    .theme-toggle{position:relative;width:52px;height:28px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;cursor:pointer;transition:all .35s;overflow:hidden;flex-shrink:0}
+    .theme-toggle:hover{border-color:var(--accent);box-shadow:0 0 12px var(--logo-shadow)}
+    .theme-toggle-track{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 6px;font-size:.7rem;pointer-events:none}
+    .theme-toggle-track .sun{opacity:.4;transition:opacity .3s}
+    .theme-toggle-track .moon{opacity:.4;transition:opacity .3s}
+    [data-theme="light"] .theme-toggle-track .sun{opacity:1}
+    [data-theme="light"] .theme-toggle-track .moon{opacity:.4}
+    .theme-toggle-thumb{position:absolute;top:3px;left:3px;width:22px;height:22px;background:var(--accent);border-radius:50%;transition:transform .35s cubic-bezier(.4,0,.2,1),background .3s;box-shadow:0 2px 8px var(--logo-shadow);z-index:1}
+    [data-theme="light"] .theme-toggle-thumb{transform:translateX(24px);background:var(--warning);box-shadow:0 2px 8px rgba(217,119,6,.3)}
+    .theme-toggle-stars{position:absolute;inset:0;pointer-events:none;transition:opacity .3s}
+    .theme-toggle-star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:0;transition:opacity .3s}
+    .theme-toggle-star:nth-child(1){top:6px;left:10px}.theme-toggle-star:nth-child(2){top:18px;left:8px}.theme-toggle-star:nth-child(3){top:10px;left:18px}
+    [data-theme="dark"] .theme-toggle-star{opacity:.6}
+    [data-theme="light"] .theme-toggle-stars{opacity:0}
+
+    .plc-badge{display:flex;align-items:center;gap:.5rem;background:var(--surface-2);padding:.4rem .9rem;border-radius:2rem;border:1px solid var(--border);font-family:'JetBrains Mono',monospace;transition:background .3s,border-color .3s}
+    .plc-badge-icon{font-size:1rem}.plc-badge-text{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted)}
+    .status-indicator{display:flex;align-items:center;gap:.6rem;background:var(--surface-2);padding:.4rem .9rem;border-radius:2rem;border:1px solid var(--border);transition:background .3s,border-color .3s}
+    .status-dot{width:9px;height:9px;border-radius:50%;background:var(--text-muted);transition:all .3s}
+    .status-dot.active{background:var(--success);box-shadow:0 0 10px rgba(34,197,94,.5);animation:pulse 2s infinite}
+    .status-text{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+    @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 10px rgba(34,197,94,.5)}50%{opacity:.6;box-shadow:0 0 4px rgba(34,197,94,.2)}}
+
+    /* MODULE SELECTOR */
+    .module-selector{display:flex;flex-wrap:wrap;gap:.35rem}
+    .module-chip{padding:.25rem .6rem;border-radius:1rem;font-size:.65rem;cursor:pointer;transition:all .2s;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+    .module-chip:hover{border-color:var(--accent);color:var(--text-primary)}
+    .module-chip.active{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+
+    /* TOOLS */
+    .tools-display{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem;min-height:1.8rem}
+    .tool-card{background:var(--surface-2);border:1px solid var(--border);padding:.35rem .7rem;border-radius:.4rem;display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-family:'JetBrains Mono',monospace;animation:tool-in .3s ease;transition:background .3s,border-color .3s}
+    @keyframes tool-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+    .tool-card.cpu{border-color:var(--accent);background:var(--accent-bg)}
+    .tool-card.io{border-color:var(--info);background:var(--info-bg)}
+    .tool-card.network{border-color:var(--success);background:var(--success-bg)}
+    .tool-card.program{border-color:var(--gold);background:var(--gold-bg)}
+    .tool-card.module{border-color:var(--warning);background:rgba(245,158,11,.08)}
+    .tool-card.transducer{border-color:var(--medical);background:var(--medical-bg)}
+    .tool-close{margin-left:.25rem;cursor:pointer;color:var(--text-muted);transition:color .2s;font-size:.9rem;line-height:1}
+    .tool-close:hover{color:var(--danger)}
+
+    /* NAV TABS */
+    .nav-tabs{display:flex;gap:.25rem;margin-bottom:.75rem;overflow-x:auto;padding-bottom:.25rem;scrollbar-width:none}
+    .nav-tabs::-webkit-scrollbar{display:none}
+    .nav-tab{
+      padding:.5rem 1rem;border-radius:.5rem;font-size:.75rem;font-weight:600;
+      cursor:pointer;transition:all .2s;border:1px solid var(--border);background:var(--surface);
+      color:var(--text-muted);white-space:nowrap;font-family:'JetBrains Mono',monospace;
+      display:flex;align-items:center;gap:.4rem;
+    }
+    .nav-tab:hover{border-color:var(--accent);color:var(--text-primary)}
+    .nav-tab.active{background:var(--tab-active-bg);border-color:var(--accent);color:var(--accent)}
+    .nav-tab svg{width:14px;height:14px}
+
+    /* MAIN */
+    main{flex:1;display:flex;flex-direction:column;gap:.75rem}
+    @media(min-width:900px){main{flex-direction:row}}
+
+    /* PANELS */
+    .panel{display:none;flex:1;flex-direction:column;gap:.75rem}
+    .panel.active{display:flex}
+    @media(min-width:900px){.panel.active{display:flex}}
+
+    .panel-card{
+      background:var(--surface);border:1px solid var(--border);border-radius:.75rem;
+      overflow:hidden;transition:background .3s,border-color .3s;
+    }
+    .panel-header{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:.65rem 1rem;border-bottom:1px solid var(--border);
+      background:var(--panel-header-bg);
+    }
+    .panel-header h3{font-size:.78rem;font-family:'JetBrains Mono',monospace;color:var(--accent);display:flex;align-items:center;gap:.4rem}
+    .panel-body{padding:1rem}
+    .panel-body.no-pad{padding:0}
+
+    /* VIDEO SECTION */
+    .video-section{flex:1;display:flex;flex-direction:column;align-items:center;gap:.75rem}
+    .camera-wrapper{position:relative;width:100%;max-width:640px}
+    .video-container{position:relative;width:100%;aspect-ratio:4/3;border-radius:.75rem;overflow:hidden;border:2px solid var(--border);background:var(--surface);transition:all .5s cubic-bezier(.4,0,.2,1),background .3s,border-color .3s}
+    .video-container.active{border-color:var(--border-active);box-shadow:0 0 30px var(--logo-shadow),inset 0 0 30px rgba(0,102,170,.03)}
+    video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+    video[data-facing="environment"]{transform:scaleX(1)}
+    .video-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-muted);text-align:center;padding:2rem;background:var(--overlay-bg);transition:opacity .4s,background .3s}
+    .video-overlay .plc-icon{font-size:2.5rem;margin-bottom:.75rem;opacity:.6}
+    .video-overlay p{font-size:.85rem;max-width:280px;line-height:1.5}
+    .visualizer{position:absolute;bottom:.75rem;right:.75rem;width:60px;height:60px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+    .visualizer-core{width:40px;height:40px;border-radius:50%;background:rgba(0,102,170,.7);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;transition:all .4s}
+    .visualizer-core.speaking{background:rgba(0,102,170,.9);animation:scale-pulse .8s infinite}
+    .visualizer-core.listening{background:rgba(59,130,246,.8);box-shadow:0 0 20px rgba(59,130,246,.4)}
+    @keyframes scale-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+    .visualizer svg{width:18px;height:18px;color:#fff}
+    .camera-button-area{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap}
+    .control-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.65rem 1.8rem;border:none;border-radius:2rem;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);letter-spacing:.02em;box-shadow:0 6px 24px var(--btn-shadow);position:relative;overflow:hidden;backdrop-filter:blur(12px);font-family:'Outfit',sans-serif}
+    .control-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transition:left .5s}
+    .control-btn:hover::before{left:100%}.control-btn:active{transform:scale(.96)}
+    .control-btn.start{background:linear-gradient(135deg,rgba(0,102,170,.9),rgba(0,136,187,.9));color:#fff;box-shadow:0 6px 24px rgba(0,102,170,.4)}
+    .control-btn.start:hover{box-shadow:0 10px 32px rgba(0,102,170,.5);transform:translateY(-2px)}
+    .control-btn.stop{background:linear-gradient(135deg,rgba(239,68,68,.9),rgba(220,38,38,.9));color:#fff;box-shadow:0 6px 24px rgba(239,68,68,.4)}
+    .control-btn.stop:hover{box-shadow:0 10px 32px rgba(239,68,68,.5);transform:translateY(-2px)}
+    .control-btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+    .control-btn svg{width:18px;height:18px;flex-shrink:0}
+    
+    /* CAMERA SWITCH BUTTON */
+    .camera-switch-btn{
+      display:flex;align-items:center;justify-content:center;gap:.4rem;
+      padding:.55rem 1rem;border:none;border-radius:2rem;font-weight:600;font-size:.78rem;
+      cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);
+      background:rgba(255,255,255,.1);color:var(--text-primary);
+      backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15);
+      font-family:'Outfit',sans-serif;
+    }
+    .camera-switch-btn:hover{
+      background:rgba(255,255,255,.18);
+      transform:translateY(-2px);
+    }
+    .camera-switch-btn:active{transform:scale(.96)}
+    .camera-switch-btn svg{width:16px;height:16px}
+    .camera-switch-btn.front-camera{
+      background:rgba(0,102,170,.3);
+      border-color:rgba(0,102,170,.4);
+    }
+    .camera-switch-btn.back-camera{
+      background:rgba(59,130,246,.3);
+      border-color:rgba(59,130,246,.4);
+    }
+    
+    .status-message{min-height:1.2rem;text-align:center;font-weight:500;font-size:.8rem;font-family:'JetBrains Mono',monospace}
+    .status-message.listening{color:var(--info)}.status-message.speaking{color:var(--accent)}.status-message.connecting{color:var(--warning)}.status-message.error{color:var(--danger)}
+
+    /* TRANSCRIPTION */
+    .transcription-section{width:100%;max-height:400px}
+    @media(min-width:900px){.transcription-section{width:360px;max-height:none}}
+    .transcription-container{background:var(--surface);backdrop-filter:blur(16px);border-radius:.75rem;border:1px solid var(--border);padding:1rem;height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem;transition:background .3s,border-color .3s}
+    .transcription-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+    .transcription-header h3{color:var(--accent);font-size:.78rem;margin:0;font-family:'JetBrains Mono',monospace}
+    .transcription-actions{display:flex;gap:.35rem}
+    .action-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--text-muted);border-radius:.4rem;padding:.3rem .55rem;font-size:.65rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.25rem;font-family:'JetBrains Mono',monospace}
+    .action-btn:hover{background:var(--accent-bg-hover);color:var(--text-primary);border-color:var(--accent)}
+    .action-btn.delete:hover{background:var(--danger-bg-hover);border-color:var(--danger);color:var(--danger)}
+    .action-btn.copied{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+    .action-btn.accent{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+    .action-btn svg{width:12px;height:12px}
+    .transcription-empty{color:var(--text-muted);text-align:center;padding:1.25rem;font-style:italic;font-size:.8rem}
+    .transcription-entry{display:flex;flex-direction:column;animation:msg-in .3s ease;position:relative}
+    @keyframes msg-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    .transcription-entry.user{align-items:flex-end}
+    .transcription-label{font-size:.55rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-muted);margin-bottom:.15rem;padding:0 .4rem;font-family:'JetBrains Mono',monospace}
+    .transcription-bubble{max-width:85%;padding:.55rem .75rem;border-radius:.75rem;font-size:.8rem;line-height:1.45;position:relative;transition:background .3s,border-color .3s}
+    .transcription-entry.user .transcription-bubble{background:var(--bubble-user-bg);border:1px solid var(--bubble-user-border);color:var(--text-primary);border-top-right-radius:.2rem}
+    .transcription-entry.agent .transcription-bubble{background:var(--bubble-agent-bg);border:1px solid var(--bubble-agent-border);color:var(--text-primary);border-top-left-radius:.2rem}
+    .bubble-copy-btn{position:absolute;top:.25rem;right:.25rem;background:var(--copy-btn-bg);border:none;color:rgba(255,255,255,.5);border-radius:.25rem;padding:.15rem .3rem;cursor:pointer;font-size:.6rem;transition:all .2s;opacity:0;display:flex;align-items:center;gap:.15rem}
+    [data-theme="light"] .bubble-copy-btn{color:rgba(0,0,0,.4)}
+    .transcription-entry:hover .bubble-copy-btn{opacity:1}
+    .bubble-copy-btn:hover{background:var(--copy-btn-hover-bg);color:var(--text-primary)}
+    .bubble-copy-btn.copied{background:var(--success-bg);color:var(--success)}
+    .bubble-copy-btn svg{width:10px;height:10px}
+    .transcription-messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem}
+    .plc-info{background:var(--surface-2);border:1px solid var(--border);border-radius:.6rem;padding:.85rem;margin-top:.4rem;transition:background .3s,border-color .3s}
+    .plc-info h3{color:var(--accent);margin-bottom:.4rem;font-size:.82rem;font-family:'JetBrains Mono',monospace}
+    .plc-info ul{margin-left:1rem;margin-top:.3rem;color:var(--text-secondary);font-size:.75rem;line-height:1.65}
+    .safety-banner{background:var(--safety-bg);border:1px solid var(--safety-border);border-radius:.5rem;padding:.5rem .75rem;margin-top:.5rem;display:flex;align-items:flex-start;gap:.5rem;transition:background .3s,border-color .3s}
+    .safety-banner .safety-icon{font-size:.9rem;flex-shrink:0;margin-top:.1rem}
+    .safety-banner p{color:var(--safety-text);font-size:.68rem;line-height:1.5;font-family:'JetBrains Mono',monospace}
+
+    /* CODE EDITOR */
+    .code-editor-wrap{position:relative;border-radius:.5rem;overflow:hidden;border:1px solid var(--border)}
+    .editor-toolbar{display:flex;align-items:center;gap:.5rem;padding:.4rem .6rem;background:var(--surface-2);border-bottom:1px solid var(--border);flex-wrap:wrap}
+    .editor-toolbar select,.editor-toolbar button{
+      background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);
+      border-radius:.35rem;padding:.3rem .6rem;font-size:.68rem;font-family:'JetBrains Mono',monospace;
+      cursor:pointer;transition:all .2s;
+    }
+    .editor-toolbar select:hover,.editor-toolbar button:hover{border-color:var(--accent);color:var(--text-primary)}
+    .editor-toolbar button.accent{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+    .code-editor{display:flex;background:var(--editor-bg);min-height:300px;max-height:450px;overflow:auto}
+    .line-numbers{padding:.75rem .5rem .75rem .75rem;text-align:right;user-select:none;color:var(--text-muted);font-size:.72rem;line-height:1.6;font-family:'JetBrains Mono',monospace;background:var(--editor-gutter);border-right:1px solid var(--border);min-width:2.5rem}
+    .code-input{
+      flex:1;padding:.75rem;border:none;background:transparent;color:var(--text-primary);
+      font-size:.72rem;line-height:1.6;font-family:'JetBrains Mono',monospace;
+      resize:none;outline:none;tab-size:2;white-space:pre;overflow:auto;
+    }
+    .code-input::placeholder{color:var(--text-muted)}
+
+    /* SIMULATION */
+    .sim-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.5rem}
+    .sim-channel{
+      background:var(--surface-2);border:1px solid var(--border);border-radius:.5rem;
+      padding:.6rem;cursor:pointer;transition:all .2s;text-align:center;
+    }
+    .sim-channel:hover{border-color:var(--accent);transform:translateY(-1px)}
+    .sim-channel.on{background:var(--sim-on);border-color:var(--success)}
+    .sim-channel .sim-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);font-family:'JetBrains Mono',monospace;margin-bottom:.3rem}
+    .sim-channel .sim-value{font-size:1.1rem;font-weight:700;font-family:'JetBrains Mono',monospace}
+    .sim-channel .sim-addr{font-size:.55rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;margin-top:.2rem}
+    .sim-channel.on .sim-value{color:var(--success)}
+    .sim-channel .sim-bar{height:4px;background:var(--surface-3);border-radius:2px;margin-top:.3rem;overflow:hidden}
+    .sim-channel .sim-bar-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s}
+    .sim-section{margin-bottom:1rem}
+    .sim-section h4{font-size:.72rem;color:var(--accent);margin-bottom:.5rem;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;gap:.35rem}
+    .sim-analog{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem;flex-wrap:wrap}
+    .sim-analog label{font-size:.65rem;font-family:'JetBrains Mono',monospace;color:var(--text-secondary);min-width:80px}
+    .sim-analog input[type=range]{flex:1;accent-color:var(--accent);height:4px;min-width:100px}
+    .sim-analog .sim-analog-val{font-size:.7rem;font-family:'JetBrains Mono',monospace;color:var(--accent);min-width:50px;text-align:right}
+
+    /* NETWORK TOPOLOGY */
+    .topology-canvas{width:100%;height:300px;background:var(--editor-bg);border-radius:.5rem;border:1px solid var(--border);position:relative;overflow:hidden}
+    .topo-node{
+      position:absolute;display:flex;flex-direction:column;align-items:center;gap:.2rem;
+      padding:.4rem .6rem;border-radius:.4rem;border:2px solid var(--border);
+      background:var(--surface-2);cursor:default;transition:all .2s;
+    }
+    .topo-node:hover{border-color:var(--accent);box-shadow:0 0 12px var(--logo-shadow)}
+    .topo-node .topo-icon{font-size:1.2rem}
+    .topo-node .topo-name{font-size:.55rem;font-family:'JetBrains Mono',monospace;color:var(--text-secondary);text-align:center}
+    .topo-node .topo-ip{font-size:.5rem;font-family:'JetBrains Mono',monospace;color:var(--text-muted)}
+    .topo-node .topo-status{width:6px;height:6px;border-radius:50%;position:absolute;top:4px;right:4px}
+    .topo-node .topo-status.online{background:var(--success);box-shadow:0 0 6px rgba(34,197,94,.5)}
+    .topo-node .topo-status.offline{background:var(--danger)}
+    .topo-line{position:absolute;background:var(--accent);opacity:.3;height:2px;transform-origin:left center;pointer-events:none}
+
+    /* ALARM TABLE */
+    .alarm-table{width:100%;border-collapse:collapse;font-size:.72rem;font-family:'JetBrains Mono',monospace}
+    .alarm-table th{text-align:left;padding:.5rem .6rem;background:var(--panel-header-bg);color:var(--accent);border-bottom:1px solid var(--border);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem}
+    .alarm-table td{padding:.45rem .6rem;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}
+    .alarm-table tr:hover td{background:var(--accent-bg)}
+    .alarm-severity{display:inline-block;padding:.15rem .4rem;border-radius:.25rem;font-size:.6rem;font-weight:700;text-transform:uppercase}
+    .alarm-severity.critical{background:rgba(239,68,68,.15);color:var(--danger)}
+    .alarm-severity.warning{background:rgba(245,158,11,.15);color:var(--warning)}
+    .alarm-severity.info{background:rgba(59,130,246,.15);color:var(--info)}
+    .alarm-status{display:inline-flex;align-items:center;gap:.3rem}
+    .alarm-status .dot{width:6px;height:6px;border-radius:50%}
+    .alarm-status.active .dot{background:var(--danger);animation:pulse 1.5s infinite}
+    .alarm-status.acked .dot{background:var(--warning)}
+    .alarm-status.cleared .dot{background:var(--success)}
+
+    /* COMMISSIONING */
+    .checklist{list-style:none}
+    .checklist li{display:flex;align-items:flex-start;gap:.6rem;padding:.5rem .6rem;border-bottom:1px solid var(--border-light);font-size:.75rem;color:var(--text-secondary);cursor:pointer;transition:background .2s}
+    .checklist li:hover{background:var(--accent-bg)}
+    .checklist li.done .check-box{background:var(--success);border-color:var(--success)}
+    .checklist li.done .check-box::after{content:'✓';color:#fff;font-size:.65rem;font-weight:700}
+    .checklist li.done{color:var(--text-muted);text-decoration:line-through}
+    .checklist li .check-text{line-height:1.4}
+    .check-box{width:18px;height:18px;border:2px solid var(--border);border-radius:.25rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:.1rem}
+
+    /* PROJECT MANAGER */
+    .project-list{display:flex;flex-direction:column;gap:.4rem}
+    .project-item{
+      display:flex;align-items:center;gap:.6rem;padding:.6rem .75rem;
+      background:var(--surface-2);border:1px solid var(--border);border-radius:.5rem;
+      cursor:pointer;transition:all .2s;
+    }
+    .project-item:hover{border-color:var(--card-hover-border);transform:translateX(2px)}
+    .project-item .proj-icon{font-size:1.2rem;flex-shrink:0}
+    .project-item .proj-info{flex:1;min-width:0}
+    .project-item .proj-name{font-size:.78rem;font-weight:600;color:var(--text-primary)}
+    .project-item .proj-meta{font-size:.62rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+    .project-item .proj-actions{display:flex;gap:.3rem}
+    .project-item .proj-btn{background:var(--surface);border:1px solid var(--border);color:var(--text-muted);border-radius:.3rem;padding:.2rem .4rem;font-size:.6rem;cursor:pointer;transition:all .2s}
+    .project-item .proj-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .project-item .proj-btn.export:hover{border-color:var(--info);color:var(--info)}
+    .project-item .proj-btn.delete:hover{border-color:var(--danger);color:var(--danger)}
+
+    /* IMAGING PARAMETERS */
+    .pack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem}
+    .pack-card{background:var(--surface-2);border:1px solid var(--border);border-radius:.5rem;padding:.7rem;transition:all .2s}
+    .pack-card:hover{border-color:var(--accent)}
+    .pack-card h5{font-size:.68rem;color:var(--accent);font-family:'JetBrains Mono',monospace;margin-bottom:.5rem;display:flex;align-items:center;gap:.3rem}
+    .pack-param{display:flex;align-items:center;justify-content:space-between;padding:.25rem 0;border-bottom:1px solid var(--border-light)}
+    .pack-param:last-child{border-bottom:none}
+    .pack-param label{font-size:.62rem;color:var(--text-secondary);font-family:'JetBrains Mono',monospace}
+    .pack-param input[type=range]{width:80px;accent-color:var(--accent);height:3px}
+    .pack-param .pack-val{font-size:.68rem;color:var(--accent);font-family:'JetBrains Mono',monospace;font-weight:700;min-width:45px;text-align:right}
+    .pack-param .pack-unit{font-size:.55rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+    .pack-param .pack-addr{font-size:.5rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+
+    /* MAINTENANCE */
+    .maint-status{display:inline-block;padding:.15rem .4rem;border-radius:.25rem;font-size:.6rem;font-weight:700;text-transform:uppercase}
+    .maint-status.ok{background:rgba(34,197,94,.15);color:var(--success)}
+    .maint-status.due{background:rgba(245,158,11,.15);color:var(--warning)}
+    .maint-status.overdue{background:rgba(239,68,68,.15);color:var(--danger)}
+    .maint-progress{height:4px;background:var(--surface-3);border-radius:2px;margin-top:.3rem;overflow:hidden}
+    .maint-progress-fill{height:100%;border-radius:2px;transition:width .3s}
+
+    /* TREND CHART */
+    .trend-container{position:relative;height:200px;background:var(--editor-bg);border-radius:.5rem;border:1px solid var(--border);overflow:hidden}
+    .trend-svg{width:100%;height:100%}
+    .trend-grid line{stroke:var(--border-light);stroke-width:.5}
+    .trend-line{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .trend-legend{display:flex;gap:1rem;margin-top:.5rem;flex-wrap:wrap}
+    .trend-legend-item{display:flex;align-items:center;gap:.3rem;font-size:.65rem;font-family:'JetBrains Mono',monospace;color:var(--text-secondary)}
+    .trend-legend-dot{width:8px;height:8px;border-radius:50%}
+
+    /* CROSS REFERENCE */
+    .xref-table{width:100%;border-collapse:collapse;font-size:.7rem;font-family:'JetBrains Mono',monospace}
+    .xref-table th{text-align:left;padding:.4rem .5rem;background:var(--panel-header-bg);color:var(--accent);border-bottom:1px solid var(--border);font-size:.6rem;text-transform:uppercase;letter-spacing:.05em}
+    .xref-table td{padding:.35rem .5rem;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}
+    .xref-table tr:hover td{background:var(--accent-bg)}
+    .xref-type{display:inline-block;padding:.1rem .3rem;border-radius:.2rem;font-size:.55rem;font-weight:600}
+    .xref-type.read{background:rgba(59,130,246,.12);color:var(--info)}
+    .xref-type.write{background:rgba(0,102,170,.12);color:var(--accent)}
+    .xref-type.bit{background:rgba(34,197,94,.12);color:var(--success)}
+
+    /* TRANSDUCER MANAGER */
+    .transducer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.5rem}
+    .transducer-card{background:var(--surface-2);border:1px solid var(--border);border-radius:.5rem;padding:.6rem;cursor:pointer;transition:all .2s;text-align:center}
+    .transducer-card:hover{border-color:var(--medical);transform:translateY(-2px)}
+    .transducer-card.active{border-color:var(--medical);background:var(--medical-bg);box-shadow:0 0 12px rgba(0,160,220,.3)}
+    .transducer-card .trans-icon{font-size:2rem;margin-bottom:.3rem}
+    .transducer-card .trans-name{font-size:.72rem;font-weight:600;color:var(--text-primary);font-family:'JetBrains Mono',monospace}
+    .transducer-card .trans-type{font-size:.6rem;color:var(--medical);font-family:'JetBrains Mono',monospace;margin-top:.2rem}
+    .transducer-card .trans-freq{font-size:.55rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+    .transducer-card .trans-status{width:8px;height:8px;border-radius:50%;margin:.3rem auto 0;display:block}
+    .transducer-card .trans-status.connected{background:var(--success)}
+    .transducer-card .trans-status.disconnected{background:var(--danger)}
+
+    /* PRESET MANAGER */
+    .preset-list{display:flex;flex-direction:column;gap:.4rem}
+    .preset-item{display:flex;align-items:center;gap:.6rem;padding:.6rem .75rem;background:var(--surface-2);border:1px solid var(--border);border-radius:.5rem;cursor:pointer;transition:all .2s}
+    .preset-item:hover{border-color:var(--card-hover-border)}
+    .preset-item.active{border-color:var(--accent);background:var(--accent-bg)}
+    .preset-item .preset-icon{font-size:1.2rem;flex-shrink:0}
+    .preset-item .preset-info{flex:1}
+    .preset-item .preset-name{font-size:.78rem;font-weight:600;color:var(--text-primary)}
+    .preset-item .preset-desc{font-size:.62rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+    .preset-item .preset-app{font-size:.58rem;color:var(--medical);font-family:'JetBrains Mono',monospace}
+
+    /* TOAST */
+    .toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--surface-2);border:1px solid var(--accent);color:var(--text-primary);padding:.6rem 1.25rem;border-radius:1.5rem;font-size:.8rem;z-index:2000;backdrop-filter:blur(16px);transition:transform .4s cubic-bezier(.4,0,.2,1),background .3s,border-color .3s;box-shadow:0 8px 32px var(--toast-shadow);display:flex;align-items:center;gap:.4rem}
+    .toast.show{transform:translateX(-50%) translateY(0)}
+    .toast.error{border-color:var(--danger);background:rgba(30,10,10,.95)}
+    [data-theme="light"] .toast.error{background:rgba(255,240,240,.95)}
+
+    /* API DIALOG */
+    .api-key-prompt{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:1000;padding:1rem;backdrop-filter:blur(8px);transition:background .3s}
+    [data-theme="light"] .api-key-prompt{background:rgba(0,0,0,.5)}
+    .api-key-dialog{background:var(--dialog-bg);border:1px solid var(--accent);border-radius:1rem;padding:1.75rem;max-width:460px;width:100%;box-shadow:0 20px 60px var(--toast-shadow);transition:background .3s}
+    .api-key-dialog h2{margin-bottom:.6rem;color:var(--accent);font-size:1.2rem}
+    .api-key-dialog p{margin-bottom:1rem;color:var(--text-secondary);font-size:.8rem;line-height:1.5}
+    .api-key-dialog input{width:100%;padding:.65rem .85rem;background:var(--bg);border:1px solid var(--border-active);border-radius:.5rem;color:var(--text-primary);font-size:.82rem;margin-bottom:.85rem;outline:none;transition:border-color .2s,background .3s,color .3s;font-family:'JetBrains Mono',monospace}
+    .api-key-dialog input:focus{border-color:var(--accent);box-shadow:0 0 12px var(--logo-shadow)}
+    .api-key-dialog .dialog-btn{width:100%;padding:.65rem;border:none;border-radius:.5rem;background:linear-gradient(135deg,var(--accent),var(--accent-glow));color:#fff;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .2s;font-family:'Outfit',sans-serif}
+    .api-key-dialog .dialog-btn:hover{box-shadow:0 4px 20px var(--logo-shadow)}
+
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+    @media(max-width:767px){
+      .camera-wrapper{max-width:100%}h1{font-size:1.15rem}
+      .status-indicator,.plc-badge{padding:.3rem .6rem}.header-right{gap:.5rem}.plc-badge-text{display:none}
+      .nav-tabs{gap:.15rem}.nav-tab{padding:.4rem .65rem;font-size:.65rem}
+    }
+    @media(max-width:480px){.container{padding:.5rem}header{flex-wrap:wrap;gap:.5rem}.header-right{width:100%;justify-content:flex-end}}
+  </style>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0891b2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ACUSON X700">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(console.error);
+      });
+    }
+  </script>
+
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <div class="plc-logo">SX7</div>
+        <div>
+          <h1><span class="orgapak">SIEMENS</span> <span class="model">Acuson X700</span> <span class="expert">EXPERT</span></h1>
+          <p class="subtitle">// ASSISTANT ÉCHOGRAPHE MÉDICAL</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="module-selector" id="moduleSelector">
+          <span class="module-chip active" data-module="general">Général</span>
+          <span class="module-chip" data-module="abdominal">Abdominal</span>
+          <span class="module-chip" data-module="cardiac">Cardiaque</span>
+          <span class="module-chip" data-module="vascular">Vasculaire</span>
+          <span class="module-chip" data-module="obgyn">Gynécologie</span>
+          <span class="module-chip" data-module="musculoskeletal">Musculo-squelettique</span>
+          <span class="module-chip" data-module="smallparts">Petites parties</span>
+        </div>
+        <div class="plc-badge"><span class="plc-badge-icon">🏥</span><span class="plc-badge-text">IEC 60601</span></div>
+        <div class="theme-toggle" id="themeToggle" title="Changer de thème">
+          <div class="theme-toggle-stars"><span class="theme-toggle-star"></span><span class="theme-toggle-star"></span><span class="theme-toggle-star"></span></div>
+          <div class="theme-toggle-track"><span class="moon">🌙</span><span class="sun">☀️</span></div>
+          <div class="theme-toggle-thumb"></div>
+        </div>
+        <div class="status-indicator"><div class="status-dot" id="statusDot"></div><span class="status-text" id="statusText">IDLE</span></div>
+      </div>
+    </header>
+
+    <div class="tools-display" id="toolsDisplay"></div>
+
+    <!-- NAV TABS -->
+    <div class="nav-tabs" id="navTabs">
+      <span class="nav-tab active" data-panel="assistant"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg> Assistant</span>
+      <span class="nav-tab" data-panel="transducers"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"/></svg> Transducteurs</span>
+      <span class="nav-tab" data-panel="presets"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg> Presets</span>
+      <span class="nav-tab" data-panel="imaging"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> Imagerie</span>
+      <span class="nav-tab" data-panel="editor"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg> Éditeur</span>
+      <span class="nav-tab" data-panel="simulation"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Simulation</span>
+      <span class="nav-tab" data-panel="network"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0 3-4.03 3-9s-1.343-9-3-9m-9 9a9 9 0 019-9"/></svg> Réseau</span>
+      <span class="nav-tab" data-panel="alarms"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg> Alarmes</span>
+      <span class="nav-tab" data-panel="maintenance"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg> Maintenance</span>
+      <span class="nav-tab" data-panel="trends"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg> Tendances</span>
+      <span class="nav-tab" data-panel="xref"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg> X-Ref</span>
+      <span class="nav-tab" data-panel="checklist"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg> Mise en service</span>
+      <span class="nav-tab" data-panel="projects"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg> Examens</span>
+    </div>
+
+    <!-- PANEL: ASSISTANT -->
+    <div class="panel active" id="panel-assistant">
+      <main>
+        <div class="video-section">
+          <div class="camera-wrapper">
+            <div class="video-container" id="videoContainer">
+              <video id="video" autoplay playsinline muted></video>
+              <div class="video-overlay" id="videoOverlay"><div class="plc-icon">🔊</div><p>Cliquez sur le bouton ci-dessous pour démarrer l'assistance Acuson X700</p></div>
+              <div class="visualizer"><div class="visualizer-core" id="visualizerCore"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg></div></div>
+              <div class="camera-button-area">
+                <button id="cameraSwitchBtn" class="camera-switch-btn front-camera" onclick="toggleCamera()" title="Basculer caméra">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                  <span id="cameraSwitchText">Caméra Avant</span>
+                </button>
+                <button id="controlBtn" class="control-btn start"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg><span id="btnText">Démarrer l'Expert Acuson X700</span></button>
+              </div>
+              <canvas id="canvas" style="display:none"></canvas>
+            </div>
+          </div>
+          <div class="status-message" id="statusMessage"></div>
+        </div>
+        <div class="transcription-section">
+          <div class="transcription-container">
+            <div class="transcription-header"><h3>🏥 SIEMENS Acuson X700</h3><div class="transcription-actions"><button class="action-btn" id="copyAllBtn" onclick="copyAllConversation()"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> Copier</button><button class="action-btn delete" id="deleteAllBtn" onclick="deleteAllConversation()"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg> Supprimer</button></div></div>
+            <div class="transcription-messages" id="transcriptionMessages">
+              <div class="transcription-empty">La transcription apparaîtra ici...</div>
+              <div class="plc-info"><h3>🏥 SIEMENS Acuson X700 Expert</h3><p style="color:var(--text-secondary);font-size:.75rem">Je peux vous aider avec :</p><ul><li>Mode d'imagerie (B, M, Doppler couleur, Doppler spectral)</li><li>Configuration des transducteurs et presets d'examen</li><li>Paramètres d'image (profondeur, gain,频率)</li><li>Optimisation des images pour différentes applications</li><li>Diagnostic codes erreur E001-E015</li><li>Maintenance préventive et étalonnage</li><li>Gestion des examens et archivage DICOM</li><li>Configuration réseau PACS/HL7</li></ul></div>
+              <div class="safety-banner"><span class="safety-icon">⚠️</span><p>Toute intervention sur l'Acuson X700 doit respecter les protocoles de désinfection et les directives de sécurité électrique (IEC 60601).</p></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- PANEL: TRANSDUCERS -->
+    <div class="panel" id="panel-transducers">
+      <div class="panel-card">
+        <div class="panel-header"><h3>🔊 Transducteurs Acuson X700</h3><div style="display:flex;gap:.35rem"><button class="action-btn" onclick="detectTransducers()">🔄 Détecter</button><button class="action-btn accent" onclick="testTransducer()">🧪 Tester</button></div></div>
+        <div class="panel-body">
+          <div class="transducer-grid" id="transducerGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: PRESETS -->
+    <div class="panel" id="panel-presets">
+      <div class="panel-card">
+        <div class="panel-header"><h3>⚙️ Presets d'examen Acuson X700</h3><div style="display:flex;gap:.35rem"><button class="action-btn" onclick="loadDefaultPresets()">📥 Charger défauts</button><button class="action-btn accent" onclick="savePreset()">💾 Sauvegarder</button></div></div>
+        <div class="panel-body">
+          <div class="preset-list" id="presetList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: IMAGING -->
+    <div class="panel" id="panel-imaging">
+      <div class="panel-card">
+        <div class="panel-header"><h3>📊 Paramètres d'imagerie Acuson X700</h3><div style="display:flex;gap:.35rem"><button class="action-btn" onclick="resetImagingParams()">🔄 Reset</button><button class="action-btn accent" onclick="applyImagingParams()">✅ Appliquer</button></div></div>
+        <div class="panel-body">
+          <div class="pack-grid" id="imagingGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: CODE EDITOR -->
+    <div class="panel" id="panel-editor">
+      <div class="panel-card">
+        <div class="panel-header"><h3>📝 Configuration Acuson X700</h3></div>
+        <div class="panel-body no-pad">
+          <div class="code-editor-wrap">
+            <div class="editor-toolbar">
+              <select id="editorLang"><option value="JSON">Configuration JSON</option><option value="XML">DICOM XML</option><option value="PYTHON">Script Python</option></select>
+              <select id="editorTemplate"><option value="">-- Modèle --</option><option value="preset-abdominal">Preset Abdominal</option><option value="preset-cardiac">Preset Cardiaque</option><option value="preset-vascular">Preset Vasculaire</option><option value="preset-obgyn">Preset Gynécologie</option><option value="dicom-config">Configuration DICOM</option><option value="network-config">Configuration Réseau</option><option value="calibration">Étalonnage système</option></select>
+              <button class="accent" onclick="insertTemplate()">Insérer modèle</button>
+              <button onclick="exportCode()">📤 Exporter</button>
+              <button onclick="validateCode()">✅ Valider</button>
+            </div>
+            <div class="code-editor">
+              <div class="line-numbers" id="lineNumbers">1</div>
+              <textarea class="code-input" id="codeInput" spellcheck="false" placeholder="// Écrivez votre configuration Acuson X700 ici...&#10;// Sélectionnez un modèle pour démarrer&#10;&#10;{&#10;  &quot;preset&quot;: &quot;Abdominal&quot;,&#10;  &quot;transducer&quot;: &quot;CA1&quot;,&#10;  &quot;mode&quot;: &quot;B-Mode&quot;,&#10;  &quot;depth&quot;: 160,&#10;  &quot;gain&quot;: 75,&#10;  &quot;frequency&quot;: &quot;4.0 MHz&quot;&#10;}"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: SIMULATION -->
+    <div class="panel" id="panel-simulation">
+      <div class="panel-card">
+        <div class="panel-header"><h3>▶️ Simulation Échographie Acuson X700</h3><div style="display:flex;gap:.35rem"><button class="action-btn" onclick="resetSimulation()">🔄 Reset</button><button class="action-btn" onclick="runSimulation()" id="simRunBtn">▶️ Exécuter</button></div></div>
+        <div class="panel-body">
+          <div class="sim-section"><h4>📊 Paramètres temps réel</h4><div id="simParams"></div></div>
+          <div class="sim-section"><h4>📈 Signaux simulés</h4><div id="simSignals"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: NETWORK -->
+    <div class="panel" id="panel-network">
+      <div class="panel-card">
+        <div class="panel-header"><h3>🌐 Topologie réseau Acuson X700</h3><button class="action-btn" onclick="refreshTopology()">🔄 Rafraîchir</button></div>
+        <div class="panel-body">
+          <div class="topology-canvas" id="topologyCanvas"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: ALARMS -->
+    <div class="panel" id="panel-alarms">
+      <div class="panel-card">
+        <div class="panel-header"><h3>🚨 Alarmes Acuson X700</h3><button class="action-btn" onclick="addSampleAlarm()">+ Ajouter</button></div>
+        <div class="panel-body no-pad">
+          <table class="alarm-table"><thead><tr><th>Heure</th><th>Sévérité</th><th>Statut</th><th>Message</th><th>Source</th></tr></thead><tbody id="alarmBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: MAINTENANCE -->
+    <div class="panel" id="panel-maintenance">
+      <div class="panel-card">
+        <div class="panel-header"><h3>🔧 Maintenance Préventive Acuson X700</h3><button class="action-btn accent" onclick="addMaintenanceTask()">+ Ajouter</button></div>
+        <div class="panel-body no-pad">
+          <table class="alarm-table"><thead><tr><th>Composant</th><th>Intervalle</th><th>Dernier</th><th>Prochain</th><th>Heures restantes</th><th>Statut</th></tr></thead><tbody id="maintenanceBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: TRENDS -->
+    <div class="panel" id="panel-trends">
+      <div class="panel-card">
+        <div class="panel-header"><h3>📈 Tendances Système Acuson X700</h3><button class="action-btn" onclick="refreshTrends()">🔄 Actualiser</button></div>
+        <div class="panel-body">
+          <div class="trend-container"><svg class="trend-svg" id="trendSvg"></svg></div>
+          <div class="trend-legend">
+            <span class="trend-legend-item"><span class="trend-legend-dot" style="background:var(--danger)"></span> Température système (°C)</span>
+            <span class="trend-legend-item"><span class="trend-legend-dot" style="background:var(--info)"></span> Temps de boot (s)</span>
+            <span class="trend-legend-item"><span class="trend-legend-dot" style="background:var(--success)"></span> Examens effectués</span>
+            <span class="trend-legend-item"><span class="trend-legend-dot" style="background:var(--gold)"></span> Espace stockage (%)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: CROSS REFERENCE -->
+    <div class="panel" id="panel-xref">
+      <div class="panel-card">
+        <div class="panel-header"><h3>🔗 Référence croisée configurations</h3><input type="text" id="xrefSearch" placeholder="Rechercher..." style="background:var(--surface);border:1px solid var(--border);color:var(--text-primary);border-radius:.35rem;padding:.3rem .5rem;font-size:.68rem;font-family:'JetBrains Mono',monospace;outline:none;width:180px"></div>
+        <div class="panel-body no-pad">
+          <table class="xref-table"><thead><tr><th>Paramètre</th><th>Type</th><th>Accès</th><th>Preset</th><th>Valeur</th></tr></thead><tbody id="xrefBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: COMMISSIONING -->
+    <div class="panel" id="panel-checklist">
+      <div class="panel-card">
+        <div class="panel-header"><h3>✅ Mise en service Acuson X700</h3><span style="font-size:.65rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace" id="checkProgress">0/0</span></div>
+        <div class="panel-body"><ul class="checklist" id="checklistItems"></ul></div>
+      </div>
+    </div>
+
+    <!-- PANEL: PROJECTS/EXAMS -->
+    <div class="panel" id="panel-projects">
+      <div class="panel-card">
+        <div class="panel-header"><h3>📁 Gestion des examens</h3><button class="action-btn accent" onclick="createNewExam()" style="background:var(--accent-bg);border-color:var(--accent);color:var(--accent)">+ Nouvel examen</button></div>
+        <div class="panel-body"><div class="project-list" id="projectList"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="api-key-prompt" id="apiKeyPrompt" style="display:none">
+    <div class="api-key-dialog">
+      <h2>🔑 Clé API Gemini requise</h2>
+      <p>Veuillez entrer votre clé API Gemini pour utiliser l'expert Acuson X700. Vous pouvez l'obtenir sur <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--accent)">Google AI Studio</a>.</p>
+      <input type="password" id="apiKeyInput" placeholder="Entrez votre clé API...">
+      <button onclick="saveApiKey()" class="dialog-btn">Enregistrer et démarrer</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { GoogleGenAI } from 'https://esm.sh/@google/genai@^1.34.0';
+
+    // === THEME ===
+    const savedTheme = localStorage.getItem('acuson_x700_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('acuson_x700_theme', next);
+      showToast(next === 'light' ? '☀️ Mode clair activé' : '🌙 Mode sombre activé');
+    });
+
+    // === NAV TABS ===
+    document.getElementById('navTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.nav-tab');
+      if (!tab) return;
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const panel = document.getElementById('panel-' + tab.dataset.panel);
+      if (panel) panel.classList.add('active');
+    });
+
+    // === STATE ===
+    const state = {
+      status: 'IDLE', session: null, mediaStream: null,
+      audioContextIn: null, audioContextOut: null, nextStartTime: 0,
+      activeSources: new Set(), frameInterval: null,
+      currentInputTranscription: '', currentOutputTranscription: '',
+      transcriptions: [], activeTools: [], selectedModule: 'general',
+      apiKey: localStorage.getItem('acuson_x700_api_key'),
+      exams: JSON.parse(localStorage.getItem('acuson_x700_exams') || '[]'),
+      simRunning: false, simInterval: null,
+      simParams: { depth: 150, gain: 75, frequency: 4.0, focus: 3, power: 100, tint: 50 },
+      alarms: [], trendsData: { temp: [], bootTime: [], exams: [], storage: [] },
+      imagingParams: null,
+      facingMode: 'user'
+    };
+
+    // === ELEMENTS ===
+    const $ = id => document.getElementById(id);
+    const elements = {
+      statusDot:$('statusDot'),statusText:$('statusText'),statusMessage:$('statusMessage'),
+      video:$('video'),canvas:$('canvas'),videoContainer:$('videoContainer'),videoOverlay:$('videoOverlay'),
+      visualizerCore:$('visualizerCore'),transcriptionMessages:$('transcriptionMessages'),
+      toolsDisplay:$('toolsDisplay'),controlBtn:$('controlBtn'),btnText:$('btnText'),
+      apiKeyPrompt:$('apiKeyPrompt'),apiKeyInput:$('apiKeyInput'),
+      copyAllBtn:$('copyAllBtn'),deleteAllBtn:$('deleteAllBtn'),toast:$('toast'),
+      moduleSelector:$('moduleSelector'),
+      cameraSwitchBtn:$('cameraSwitchBtn'),cameraSwitchText:$('cameraSwitchText')
+    };
+
+    // === CAMERA SWITCH FUNCTIONALITY ===
+    window.toggleCamera = async function() {
+      if (state.status === 'IDLE') {
+        state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+        updateCameraUI();
+        try {
+          const testStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: state.facingMode, width: { ideal: 640 }, height: { ideal: 480 } },
+            audio: false
+          });
+          testStream.getTracks().forEach(t => t.stop());
+          showToast(state.facingMode === 'user' ? '📷 Caméra avant sélectionnée' : '📷 Caméra arrière sélectionnée');
+        } catch (err) {
+          state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+          updateCameraUI();
+          showToast('Caméra non disponible', true);
+        }
+      } else {
+        showToast('Redémarrage avec nouvelle caméra...');
+        if (state.frameInterval) clearInterval(state.frameInterval);
+        state.session?.close();
+        state.session = null;
+        if (state.mediaStream) state.mediaStream.getTracks().forEach(t => t.stop());
+        state.activeSources.forEach(s => { try { s.stop(); } catch {} });
+        state.activeSources.clear();
+        state.audioContextIn?.close();
+        state.audioContextOut?.close();
+        state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+        updateCameraUI();
+        updateStatus('IDLE');
+        elements.controlBtn.className = 'control-btn stop';
+        elements.btnText.textContent = 'Arrêter l\'Expert';
+        await startSession();
+      }
+    };
+    
+    function updateCameraUI() {
+      if (state.facingMode === 'user') {
+        elements.cameraSwitchBtn.className = 'camera-switch-btn front-camera';
+        elements.cameraSwitchText.textContent = 'Caméra Avant';
+        elements.video.setAttribute('data-facing', 'user');
+      } else {
+        elements.cameraSwitchBtn.className = 'camera-switch-btn back-camera';
+        elements.cameraSwitchText.textContent = 'Caméra Arrière';
+        elements.video.setAttribute('data-facing', 'environment');
+      }
+    }
+
+    // === MODULE SELECTOR ===
+    elements.moduleSelector.addEventListener('click', (e) => {
+      const chip = e.target.closest('.module-chip');
+      if (!chip) return;
+      document.querySelectorAll('.module-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      state.selectedModule = chip.dataset.module;
+      const names = { general:'Général', abdominal:'Abdominal', cardiac:'Cardiaque', vascular:'Vasculaire', obgyn:'Gynécologie', musculoskeletal:'Musculo-squelettique', smallparts:'Petites parties' };
+      showToast(`Module : ${names[state.selectedModule] || state.selectedModule}`);
+    });
+
+    // === TOAST ===
+    let toastTimeout;
+    function showToast(msg, isError = false) {
+      clearTimeout(toastTimeout);
+      elements.toast.innerHTML = msg;
+      elements.toast.className = 'toast' + (isError ? ' error' : '');
+      requestAnimationFrame(() => elements.toast.classList.add('show'));
+      toastTimeout = setTimeout(() => elements.toast.classList.remove('show'), 2500);
+    }
+
+    // === COPY ===
+    function formatConversation() {
+      if (!state.transcriptions.length) return '';
+      const lines = ['=== SIEMENS Acuson X700 Expert ===', `Date: ${new Date().toLocaleString('fr-FR')}`, `Module: ${state.selectedModule}`, ''];
+      state.transcriptions.forEach(e => { lines.push(`${e.role === 'user' ? '👤 Opérateur' : '🏥 Expert'}: ${e.text}`, ''); });
+      return lines.join('\n');
+    }
+    window.copyAllConversation = async () => {
+      if (!state.transcriptions.length) { showToast('Rien à copier', true); return; }
+      try { await navigator.clipboard.writeText(formatConversation()); elements.copyAllBtn.classList.add('copied'); elements.copyAllBtn.innerHTML = '✅ Copié!'; showToast('Copié'); setTimeout(() => { elements.copyAllBtn.classList.remove('copied'); elements.copyAllBtn.innerHTML = 'Copier'; }, 2000); } catch { showToast('Copié'); }
+    };
+    window.deleteAllConversation = () => {
+      if (!state.transcriptions.length) return;
+      state.transcriptions = []; state.currentInputTranscription = ''; state.currentOutputTranscription = '';
+      updateTranscriptions(); showToast('Supprimé');
+    };
+    window.copySingleMessage = async (text, btn) => {
+      try { await navigator.clipboard.writeText(text); } catch {}
+      btn.classList.add('copied'); showToast('Copié');
+      setTimeout(() => btn.classList.remove('copied'), 2000);
+    };
+
+    // === AUDIO ===
+    function encode(bytes) { let b = ''; for (let i = 0; i < bytes.byteLength; i++) b += String.fromCharCode(bytes[i]); return btoa(b); }
+    function decode(b64) { const s = atob(b64), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+    async function decodeAudioData(data, ctx, sr, ch) { const d = new Int16Array(data.buffer), fc = d.length / ch, buf = ctx.createBuffer(ch, fc, sr); for (let c = 0; c < ch; c++) { const cd = buf.getChannelData(c); for (let i = 0; i < fc; i++) cd[i] = d[i * ch + c] / 32768.0; } return buf; }
+    function createPcmBlob(data) { const i16 = new Int16Array(data.length); for (let i = 0; i < data.length; i++) i16[i] = Math.max(-1, Math.min(1, data[i])) * 32767; return { data: encode(new Uint8Array(i16.buffer)), mimeType: 'audio/pcm;rate=16000' }; }
+    function blobToBase64(blob) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); }); }
+
+    // === UI ===
+    function updateStatus(s) {
+      state.status = s; elements.statusText.textContent = s;
+      elements.statusDot.classList.toggle('active', s !== 'IDLE');
+      elements.statusMessage.className = 'status-message ' + s.toLowerCase();
+      elements.statusMessage.textContent = { IDLE:'', CONNECTING:'Connexion...', LISTENING:'En écoute...', SPEAKING:'Expert Acuson X700...', ERROR:'Erreur' }[s] || '';
+      elements.videoContainer.classList.toggle('active', s !== 'IDLE');
+      elements.videoOverlay.style.display = s === 'IDLE' ? 'flex' : 'none';
+      elements.visualizerCore.className = 'visualizer-core';
+      if (s === 'SPEAKING') elements.visualizerCore.classList.add('speaking');
+      if (s === 'LISTENING') elements.visualizerCore.classList.add('listening');
+    }
+
+    function updateTools() {
+      elements.toolsDisplay.innerHTML = state.activeTools.map(t =>
+        `<div class="tool-card ${t.category||'cpu'}"><span>${t.icon}</span><span>${t.name}</span><span style="color:var(--text-muted)">(${t.type})</span><span class="tool-close" onclick="removeTool('${t.id}')">&times;</span></div>`
+      ).join('');
+    }
+
+    function updateTranscriptions() {
+      const msgs = elements.transcriptionMessages;
+      if (!state.transcriptions.length) {
+        msgs.innerHTML = `<div class="transcription-empty">La transcription apparaîtra ici...</div><div class="plc-info"><h3>🏥 SIEMENS Acuson X700 Expert</h3><p style="color:var(--text-secondary);font-size:.75rem">Je peux vous aider avec :</p><ul><li>Mode d'imagerie (B, M, Doppler couleur, Doppler spectral)</li><li>Configuration des transducteurs et presets d'examen</li><li>Paramètres d'image (profondeur, gain, fréquence)</li><li>Diagnostic codes erreur E001-E015</li><li>Maintenance préventive et étalonnage</li></ul></div><div class="safety-banner"><span class="safety-icon">⚠️</span><p>Toute intervention sur l'Acuson X700 doit respecter les protocoles de désinfection.</p></div>`;
+        return;
+      }
+      msgs.innerHTML = state.transcriptions.map(e => `<div class="transcription-entry ${e.role}"><div class="transcription-label">${e.role === 'user' ? 'Opérateur' : 'SIEMENS Acuson X700'}</div><div class="transcription-bubble">${e.text}<button class="bubble-copy-btn" onclick="copySingleMessage(\`${e.text.replace(/`/g,'\\`').replace(/\\/g,'\\\\')}\`,this)" title="Copier"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button></div></div>`).join('');
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    // === CODE EDITOR ===
+    const codeInput = $('codeInput'), lineNumbers = $('lineNumbers');
+    function updateLineNumbers() {
+      const lines = codeInput.value.split('\n').length;
+      lineNumbers.innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join('<br>');
+    }
+    codeInput.addEventListener('input', updateLineNumbers);
+    codeInput.addEventListener('scroll', () => { lineNumbers.scrollTop = codeInput.scrollTop; });
+    codeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') { e.preventDefault(); const s = codeInput.selectionStart; codeInput.value = codeInput.value.substring(0, s) + '  ' + codeInput.value.substring(codeInput.selectionEnd); codeInput.selectionStart = codeInput.selectionEnd = s + 2; updateLineNumbers(); }
+    });
+
+    // === TEMPLATES ===
+    const templates = {
+      'preset-abdominal': {
+        JSON: `{
+  "preset": "Abdominal",
+  "transducer": "CA1",
+  "application": "Abdomen",
+  "mode": "B-Mode",
+  "parameters": {
+    "depth": 180,
+    "gain": 75,
+    "frequency": "4.0 MHz",
+    "focus": 4,
+    "power": 100,
+    "dynamicRange": 65,
+    "tint": 50,
+    "enhancement": 3,
+    "compounding": true,
+    "harmonics": "THI On"
+  },
+  "optimization": {
+    "penetration": "High",
+    "resolution": "Balanced"
+  }
+}`,
+        XML: `<?xml version="1.0" encoding="UTF-8"?>
+<Preset>
+  <Name>Abdominal</Name>
+  <Transducer>CA1</Transducer>
+  <Application>Abdomen</Application>
+  <Mode>
+    <Type>B-Mode</Type>
+    <Depth unit="mm">180</Depth>
+    <Gain unit="dB">75</Gain>
+    <Frequency unit="MHz">4.0</Frequency>
+    <Focus count="4"/>
+    <Power unit="%">100</Power>
+    <DynamicRange unit="dB">65</DynamicRange>
+    <THI enabled="true"/>
+    <Compounding enabled="true"/>
+  </Mode>
+</Preset>`
+      },
+      'preset-cardiac': {
+        JSON: `{
+  "preset": "Cardiac",
+  "transducer": "CT1",
+  "application": "Cardiologie",
+  "mode": "B-Mode + Color Doppler",
+  "parameters": {
+    "depth": 160,
+    "gain": 70,
+    "frequency": "2.5 MHz",
+    "focus": 2,
+    "power": 90,
+    "dynamicRange": 60,
+    "frameRate": "High",
+    "harmonicImaging": "CPI On",
+    "stressEcho": false
+  },
+  "doppler": {
+    "scale": 40,
+    "wallFilter": "Medium",
+    "baseline": 0
+  }
+}`
+      },
+      'preset-vascular': {
+        JSON: `{
+  "preset": "Vascular",
+  "transducer": "VL13",
+  "application": "Vasculaire",
+  "mode": "B-Mode + Spectral Doppler",
+  "parameters": {
+    "depth": 120,
+    "gain": 80,
+    "frequency": "7.0 MHz",
+    "focus": 3,
+    "compoundImaging": true,
+    "edgeEnhancement": 2
+  },
+  "doppler": {
+    "angleCorrected": true,
+    "sampleGate": 3,
+    "prf": 5000
+  }
+}`
+      },
+      'preset-obgyn': {
+        JSON: `{
+  "preset": "OB/GYN",
+  "transducer": "IC5",
+  "application": "Gynécologie/Obstétrique",
+  "mode": "B-Mode + 4D",
+  "parameters": {
+    "depth": 200,
+    "gain": 72,
+    "frequency": "5.0 MHz",
+    "harmonic": "THI",
+    "wideView": true
+  },
+  "measurements": {
+    "bpd": true,
+    "hc": true,
+    "ac": true,
+    "fl": true,
+    "ga": "WHO"
+  }
+}`
+      },
+      'dicom-config': {
+        JSON: `{
+  "dicom": {
+    "aeTitle": "ACUSON_X700",
+    "hostName": "acuson-x700.local",
+    "port": 104,
+    "transferSyntax": "1.2.840.10008.1.2",
+    "compression": "JPEG2000 Lossless"
+  },
+  "worklist": {
+    "enabled": true,
+    "hl7Port": 2575,
+    "modality": "US"
+  },
+  "storage": {
+    "archiveServer": "pacs.hospital.local",
+    "archivePort": 111,
+    "autoSend": true,
+    "retentionDays": 365
+  }
+}`
+      },
+      'network-config': {
+        JSON: `{
+  "network": {
+    "ipAddress": "192.168.100.10",
+    "subnetMask": "255.255.255.0",
+    "gateway": "192.168.100.1",
+    "dns": ["192.168.100.5", "192.168.100.6"],
+    "vlan": 100
+  },
+  "services": {
+    "dicom": true,
+    "hl7": true,
+    "ftp": false,
+    "remoteAccess": true
+  },
+  "security": {
+    "tls": true,
+    "certificate": "default",
+    "firewall": "enabled"
+  }
+}`
+      },
+      'calibration': {
+        JSON: `{
+  "calibration": {
+    "date": "2025-01-15",
+    "technician": "Service Siemens",
+    "nextDate": "2025-07-15",
+    "checks": {
+      "transducerAlignment": "PASS",
+      "depthAccuracy": "PASS (±2mm)",
+      "gainCalibration": "PASS",
+      "dopplerVelocity": "PASS",
+      "imageQuality": "PASS"
+    },
+    "phantoms": ["Gammex 403", "CIRS 040"],
+    "notes": "Tous les paramètres dans les tolérances IEC 60601-2-37"
+  }
+}`
+      }
+    };
+
+    window.insertTemplate = () => {
+      const lang = $('editorLang').value.toLowerCase();
+      const tpl = $('editorTemplate').value;
+      if (!tpl || !templates[tpl]) { showToast('Sélectionnez un modèle', true); return; }
+      codeInput.value = templates[tpl][lang] || templates[tpl]['JSON'];
+      updateLineNumbers();
+      showToast('Modèle inséré');
+    };
+
+    window.exportCode = () => {
+      const code = codeInput.value;
+      if (!code.trim()) { showToast('Aucun code à exporter', true); return; }
+      const blob = new Blob([code], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `acuson_x700_${$('editorTemplate').value || 'config'}_${Date.now()}.json`;
+      a.click();
+      showToast('Configuration exportée');
+    };
+
+    window.validateCode = () => {
+      const code = codeInput.value;
+      if (!code.trim()) { showToast('Aucune configuration à valider', true); return; }
+      const issues = [];
+      if (code.includes('{') && !code.includes('}')) issues.push('Accolade fermante manquante');
+      if (code.includes('"') && code.split('"').length % 2 !== 0) issues.push('Guillemets non fermés');
+      if (issues.length) { showToast('⚠️ ' + issues.join(', '), true); }
+      else { showToast('✅ Configuration valide'); }
+    };
+
+    // === TRANSDUCERS ===
+    function initTransducers() {
+      const transducers = [
+        { id: 'CA1', icon: '🔄', name: 'Convex Array', type: 'Abdominal', freq: '1-6 MHz', connected: true },
+        { id: 'CT1', icon: '❤️', name: 'Cardiac Sector', type: 'Cardiaque', freq: '1-5 MHz', connected: true },
+        { id: 'VL13', icon: '🩺', name: 'Linear Vascular', type: 'Vasculaire', freq: '5-13 MHz', connected: false },
+        { id: 'IC5', icon: '👶', name: 'Intracavitary', type: 'Gynécologie', freq: '4-9 MHz', connected: true },
+        { id: 'SL15', icon: '💪', name: 'Linear Musculo', type: 'MSK', freq: '6-15 MHz', connected: false },
+        { id: 'PA1', icon: '🔊', name: 'Phased Array', type: 'Cardiaque/Tête', freq: '1-5 MHz', connected: true },
+        { id: 'MC9', icon: '🐟', name: 'Micro Convex', type: 'Pédiatrie', freq: '4-9 MHz', connected: true },
+        { id: 'XD1', icon: '3️⃣', name: '4D Volume', type: 'OB/4D', freq: '2-8 MHz', connected: false }
+      ];
+      const grid = $('transducerGrid');
+      grid.innerHTML = transducers.map(t => `
+        <div class="transducer-card ${state.simParams.transducer === t.id ? 'active' : ''}" onclick="selectTransducer('${t.id}')">
+          <div class="trans-icon">${t.icon}</div>
+          <div class="trans-name">${t.name}</div>
+          <div class="trans-type">${t.type}</div>
+          <div class="trans-freq">${t.freq}</div>
+          <span class="trans-status ${t.connected ? 'connected' : 'disconnected'}"></span>
+        </div>
+      `).join('');
+    }
+
+    window.selectTransducer = (id) => {
+      state.simParams.transducer = id;
+      initTransducers();
+      showToast(`Transducteur ${id} sélectionné`);
+    };
+
+    window.detectTransducers = () => { initTransducers(); showToast('Transducteurs détectés'); };
+    window.testTransducer = () => { showToast('Test transducteur en cours...'); };
+
+    // === PRESETS ===
+    function initPresets() {
+      const presets = [
+        { id: 'abdominal', icon: '🫃', name: 'Abdominal', desc: 'Foie, rate, rein, pancréas', app: 'CA1 / 4MHz' },
+        { id: 'cardiac', icon: '❤️', name: 'Cardiaque', desc: 'Échocardiographie adulte', app: 'CT1 / 2.5MHz' },
+        { id: 'vascular', icon: '🩸', name: 'Vasculaire', desc: 'Doppler veineux/artériel', app: 'VL13 / 7MHz' },
+        { id: 'obgyn', icon: '🤰', name: 'OB/GYN', desc: 'Gynécologie et obstétrique', app: 'IC5 / 5MHz' },
+        { id: 'thyroid', icon: '🦋', name: 'Thyroïde', desc: 'Glande thyroïde et cou', app: 'SL15 / 12MHz' },
+        { id: 'breast', icon: '⭕', name: 'Sein', desc: 'Échographie mammaire', app: 'SL15 / 10MHz' },
+        { id: 'msk', icon: '💪', name: 'MSK', desc: 'Musculo-squelettique', app: 'SL15 / 12MHz' },
+        { id: 'pediatric', icon: '👶', name: 'Pédiatrique', desc: 'Abdomen pédiatrique', app: 'MC9 / 6MHz' },
+        { id: 'prostate', icon: '🔷', name: 'Prostate', desc: 'Échographie endorectale', app: 'EC9 / 6MHz' },
+        { id: 'renal', icon: '🫘', name: 'Rénal', desc: 'Rein et voies urinaires', app: 'CA1 / 4MHz' }
+      ];
+      const list = $('presetList');
+      list.innerHTML = presets.map(p => `
+        <div class="preset-item" onclick="loadPreset('${p.id}')">
+          <span class="preset-icon">${p.icon}</span>
+          <div class="preset-info">
+            <div class="preset-name">${p.name}</div>
+            <div class="preset-desc">${p.desc}</div>
+            <div class="preset-app">${p.app}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.loadPreset = (id) => {
+      showToast(`Preset ${id} chargé`);
+    };
+
+    window.loadDefaultPresets = () => { initPresets(); showToast('Presets par défaut chargés'); };
+    window.savePreset = () => { showToast('Fonction à implémenter'); };
+
+    // === IMAGING PARAMETERS ===
+    function initImagingParams() {
+      state.imagingParams = [
+        {
+          icon: '📏', title: 'Paramètres de base',
+          params: [
+            { label: 'Profondeur', min: 20, max: 300, value: 150, unit: 'mm', addr: 'DEPTH' },
+            { label: 'Gain total', min: 0, max: 100, value: 75, unit: 'dB', addr: 'GAIN' },
+            { label: 'Fréquence', min: 1, max: 15, value: 4.0, unit: 'MHz', addr: 'FREQUENCY' },
+            { label: 'Puissance', min: 10, max: 100, value: 100, unit: '%', addr: 'POWER' }
+          ]
+        },
+        {
+          icon: '🎯', title: 'Focalisation',
+          params: [
+            { label: 'Zones de focus', min: 1, max: 8, value: 3, unit: '', addr: 'FOCUS_ZONES' },
+            { label: 'Position focus', min: 10, max: 200, value: 80, unit: 'mm', addr: 'FOCUS_POS' },
+            { label: 'Fréquence focus', min: 1, max: 8, value: 4, unit: '', addr: 'FOCUS_FREQ' }
+          ]
+        },
+        {
+          icon: '🎨', title: 'Traitement image',
+          params: [
+            { label: 'Dynamic Range', min: 40, max: 90, value: 65, unit: 'dB', addr: 'DYN_RANGE' },
+            { label: 'Enhancement', min: 0, max: 10, value: 3, unit: '', addr: 'ENHANCEMENT' },
+            { label: 'Tint (teinte)', min: 0, max: 100, value: 50, unit: '', addr: 'TINT' },
+            { label: 'Compounding', min: 0, max: 4, value: 2, unit: '', addr: 'COMPOUND' }
+          ]
+        },
+        {
+          icon: '🌊', title: 'Harmoniques / THI',
+          params: [
+            { label: 'THI activé', min: 0, max: 1, value: 1, unit: '', addr: 'THI_MODE' },
+            { label: 'Fréquence THI', min: 1.5, max: 8, value: 3.5, unit: 'MHz', addr: 'THI_FREQ' },
+            { label: 'Harmonic Gain', min: 0, max: 100, value: 70, unit: 'dB', addr: 'THI_GAIN' }
+          ]
+        },
+        {
+          icon: '💨', title: 'Doppler couleur',
+          params: [
+            { label: 'PRF (échelle)', min: 500, max: 10000, value: 3500, unit: 'Hz', addr: 'CPRF' },
+            { label: 'Filtre paroi', min: 0, max: 10, value: 4, unit: '', addr: 'WALL_FILTER' },
+            { label: 'Gain couleur', min: 0, max: 100, value: 60, unit: 'dB', addr: 'CG' },
+            { label: 'Baseline', min: -50, max: 50, value: 0, unit: '%', addr: 'BASELINE' }
+          ]
+        },
+        {
+          icon: '📊', title: 'Doppler spectral',
+          params: [
+            { label: 'PRF', min: 1000, max: 20000, value: 5000, unit: 'Hz', addr: 'DPRF' },
+            { label: 'Angle doppler', min: 0, max: 80, value: 60, unit: '°', addr: 'DANGLE' },
+            { label: 'Sample gate', min: 1, max: 10, value: 3, unit: 'mm', addr: 'GATE' },
+            { label: 'Trace', min: 0, max: 2, value: 1, unit: '', addr: 'TRACE' }
+          ]
+        }
+      ];
+      renderImagingParams();
+    }
+
+    function renderImagingParams() {
+      const grid = $('imagingGrid');
+      grid.innerHTML = state.imagingParams.map((section, si) => `
+        <div class="pack-card">
+          <h5>${section.icon} ${section.title}</h5>
+          ${section.params.map((p, pi) => `
+            <div class="pack-param">
+              <label>${p.label}</label>
+              <input type="range" min="${p.min}" max="${p.max}" value="${p.value}"
+                     step="${p.max > 10 ? 1 : 0.1}"
+                     oninput="updateImagingParam(${si},${pi},this.value)">
+              <span class="pack-val">${p.value}</span>
+              <span class="pack-unit">${p.unit}</span>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    window.updateImagingParam = (si, pi, val) => {
+      state.imagingParams[si].params[pi].value = parseFloat(val);
+      const card = $('imagingGrid').children[si];
+      const paramDiv = card.querySelectorAll('.pack-param')[pi];
+      paramDiv.querySelector('.pack-val').textContent = val;
+    };
+
+    window.resetImagingParams = () => { initImagingParams(); showToast('Paramètres réinitialisés'); };
+    window.applyImagingParams = () => { showToast('✅ Paramètres appliqués'); };
+
+    // === SIMULATION ===
+    function initSimulation() {
+      const params = state.simParams;
+      const paramsDiv = $('simParams');
+      paramsDiv.innerHTML = `
+        <div class="sim-section">
+          <h4>📊 Mode B</h4>
+          <div class="sim-analog"><label>Profondeur</label><input type="range" min="20" max="300" value="${params.depth}" oninput="updateSimParam('depth',this.value)"><span class="sim-analog-val">${params.depth}mm</span></div>
+          <div class="sim-analog"><label>Gain</label><input type="range" min="0" max="100" value="${params.gain}" oninput="updateSimParam('gain',this.value)"><span class="sim-analog-val">${params.gain}dB</span></div>
+          <div class="sim-analog"><label>Fréquence</label><input type="range" min="1" max="15" step="0.5" value="${params.frequency}" oninput="updateSimParam('frequency',this.value)"><span class="sim-analog-val">${params.frequency}MHz</span></div>
+          <div class="sim-analog"><label>Focus</label><input type="range" min="1" max="8" value="${params.focus}" oninput="updateSimParam('focus',this.value)"><span class="sim-analog-val">${params.focus} zones</span></div>
+        </div>
+      `;
+
+      const signalsDiv = $('simSignals');
+      signalsDiv.innerHTML = `
+        <div class="sim-grid" id="simSignalGrid">
+          <div class="sim-channel ${params.power > 50 ? 'on' : ''}"><div class="sim-label">TX Active</div><div class="sim-value">${params.power > 50 ? 'ON' : 'OFF'}</div></div>
+          <div class="sim-channel on"><div class="sim-label">Beamforming</div><div class="sim-value">ACTIVE</div></div>
+          <div class="sim-channel ${params.tint > 30 ? 'on' : ''}"><div class="sim-label">THI</div><div class="sim-value">${params.tint > 30 ? 'ON' : 'OFF'}</div></div>
+          <div class="sim-channel"><div class="sim-label">Frame Rate</div><div class="sim-value">60 fps</div></div>
+        </div>
+      `;
+    }
+
+    window.updateSimParam = (key, val) => {
+      state.simParams[key] = parseFloat(val);
+      initSimulation();
+    };
+
+    window.resetSimulation = () => { state.simParams = { depth: 150, gain: 75, frequency: 4.0, focus: 3, power: 100, tint: 50 }; state.simRunning = false; if (state.simInterval) clearInterval(state.simInterval); initSimulation(); $('simRunBtn').innerHTML = '▶️ Exécuter'; showToast('Simulation réinitialisée'); };
+    window.runSimulation = () => {
+      state.simRunning = !state.simRunning;
+      $('simRunBtn').innerHTML = state.simRunning ? '⏸️ Pause' : '▶️ Exécuter';
+      if (state.simRunning) {
+        state.simInterval = setInterval(() => {
+          state.simParams.depth = Math.min(300, Math.max(20, state.simParams.depth + Math.floor(Math.random() * 4 - 2)));
+          state.simParams.gain = Math.min(100, Math.max(0, state.simParams.gain + Math.floor(Math.random() * 4 - 2)));
+          initSimulation();
+        }, 500);
+      } else { clearInterval(state.simInterval); }
+      initSimulation();
+    };
+
+    // === NETWORK TOPOLOGY ===
+    function buildTopology() {
+      const canvas = $('topologyCanvas');
+      const w = canvas.offsetWidth, h = canvas.offsetHeight;
+      const nodes = [
+        { icon: '🏥', name: 'Acuson X700', ip: '192.168.100.10', x: w/2-40, y: 20, online: true },
+        { icon: '🔀', name: 'Switch Hôpital', ip: '192.168.100.1', x: w/2-40, y: 100, online: true },
+        { icon: '🖥️', name: 'PACS Server', ip: '192.168.100.50', x: 30, y: 180, online: true },
+        { icon: '📡', name: 'DICOM Worklist', ip: '192.168.100.51', x: w-130, y: 180, online: true },
+        { icon: '🖨️', name: 'Imprimante DICOM', ip: '192.168.100.52', x: 30, y: 260, online: false },
+        { icon: '📱', name: 'RIS/HIS', ip: '192.168.100.60', x: w/2-40, y: 260, online: true },
+        { icon: '💻', name: 'Station Review', ip: '192.168.100.70', x: w-130, y: 260, online: true }
+      ];
+      canvas.innerHTML = '';
+      for (let i = 1; i < nodes.length; i++) {
+        const parent = nodes[Math.min(i, 2)];
+        const line = document.createElement('div');
+        line.className = 'topo-line';
+        const dx = nodes[i].x - parent.x, dy = nodes[i].y - parent.y;
+        const len = Math.sqrt(dx*dx + dy*dy);
+        const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+        line.style.cssText = `left:${parent.x+40}px;top:${parent.y+20}px;width:${len}px;transform:rotate(${angle}deg)`;
+        canvas.appendChild(line);
+      }
+      nodes.forEach(n => {
+        const node = document.createElement('div');
+        node.className = 'topo-node';
+        node.style.cssText = `left:${n.x}px;top:${n.y}px`;
+        node.innerHTML = `<span class="topo-status ${n.online?'online':'offline'}"></span><span class="topo-icon">${n.icon}</span><span class="topo-name">${n.name}</span><span class="topo-ip">${n.ip}</span>`;
+        canvas.appendChild(node);
+      });
+    }
+    window.refreshTopology = () => { buildTopology(); showToast('Topologie rafraîchie'); };
+
+    // === ALARMS ===
+    function initAlarms() {
+      state.alarms = [
+        { time: '14:32:05', severity: 'critical', status: 'active', message: 'E001 - Transducteur non détecté', source: 'CT1' },
+        { time: '14:31:48', severity: 'warning', status: 'acked', message: 'E003 - Température système élevée (52°C)', source: 'SYS_TEMP' },
+        { time: '14:30:12', severity: 'warning', status: 'active', message: 'E005 - Espace disque faible (< 10%)', source: 'STORAGE' },
+        { time: '14:28:55', severity: 'info', status: 'cleared', message: 'E002 - Perte connexion PACS - rétablie', source: 'PACS_LINK' },
+        { time: '14:25:30', severity: 'critical', status: 'cleared', message: 'E007 - Erreur calibrage transducteur', source: 'CA1_CAL' },
+        { time: '14:20:18', severity: 'info', status: 'cleared', message: 'E010 - Mise à jour système terminée', source: 'SYSTEM' }
+      ];
+      renderAlarms();
+    }
+    function renderAlarms() {
+      $('alarmBody').innerHTML = state.alarms.map(a => `<tr><td>${a.time}</td><td><span class="alarm-severity ${a.severity}">${a.severity}</span></td><td><span class="alarm-status ${a.status}"><span class="dot"></span>${a.status}</span></td><td>${a.message}</td><td>${a.source}</td></tr>`).join('');
+    }
+    window.addSampleAlarm = () => {
+      const msgs = ['E004 - Erreur beamformer', 'E006 - Mémoire saturée', 'E008 - Dysfonctionnement refroidisseur', 'E009 - Alimentation instable', 'E011 - Échec compression DICOM'];
+      const srcs = ['BEAMFORMER', 'MEMORY', 'COOLING', 'POWER_SUPPLY', 'DICOM_COMP'];
+      const i = Math.floor(Math.random() * msgs.length);
+      const now = new Date().toLocaleTimeString('fr-FR', { hour12: false });
+      state.alarms.unshift({ time: now, severity: Math.random() > 0.5 ? 'warning' : 'critical', status: 'active', message: msgs[i], source: srcs[i] });
+      renderAlarms(); showToast('Alarme ajoutée');
+    };
+
+    // === MAINTENANCE ===
+    function initMaintenance() {
+      const tasks = [
+        { comp: 'Transducteurs - Étalonnage', interval: '6 mois', last: '2025-01-15', next: '2025-07-15', remaining: 120, total: 180, status: 'ok' },
+        { comp: 'Ghosting / Calibration fantôme', interval: 'Annuel', last: '2024-12-01', next: '2025-12-01', remaining: 240, total: 365, status: 'ok' },
+        { comp: 'Nettoyage filtres ventilateur', interval: 'Mensuel', last: '2025-04-01', next: '2025-05-01', remaining: 15, total: 30, status: 'due' },
+        { comp: 'Vérification électrique (IEC 60601)', interval: 'Annuel', last: '2024-06-15', next: '2025-06-15', remaining: 60, total: 365, status: 'ok' },
+        { comp: 'Mise à jour logiciel', interval: 'Trimestriel', last: '2025-03-10', next: '2025-06-10', remaining: 50, total: 90, status: 'ok' },
+        { comp: 'Test sécurité électrique', interval: 'Annuel', last: '2024-06-15', next: '2025-06-15', remaining: 60, total: 365, status: 'ok' },
+        { comp: 'Étalonnage Doppler', interval: '6 mois', last: '2025-01-20', next: '2025-07-20', remaining: 150, total: 180, status: 'ok' },
+        { comp: 'Vérification DICOM', interval: 'Trimestriel', last: '2025-02-15', next: '2025-05-15', remaining: 30, total: 90, status: 'ok' }
+      ];
+
+      $('maintenanceBody').innerHTML = tasks.map(t => {
+        const pct = (t.remaining / t.total) * 100;
+        const barColor = t.status === 'ok' ? 'var(--success)' : t.status === 'due' ? 'var(--warning)' : 'var(--danger)';
+        return `<tr>
+          <td>${t.comp}</td>
+          <td>${t.interval}</td>
+          <td>${t.last}</td>
+          <td>${t.next}</td>
+          <td>
+            <span style="font-size:.65rem;font-family:'JetBrains Mono',monospace">${t.remaining}j restants</span>
+            <div class="maint-progress"><div class="maint-progress-fill" style="width:${pct}%;background:${barColor}"></div></div>
+          </td>
+          <td><span class="maint-status ${t.status}">${t.status === 'ok' ? 'OK' : t.status === 'due' ? 'ATTENTION' : 'URGENT'}</span></td>
+        </tr>`;
+      }).join('');
+    }
+    window.addMaintenanceTask = () => { showToast('Fonctionnalité à implémenter'); };
+
+    // === TRENDS ===
+    function generateTrendData() {
+      const n = 60;
+      state.trendsData = { temp: [], bootTime: [], exams: [], storage: [] };
+      for (let i = 0; i < n; i++) {
+        state.trendsData.temp.push(45 + Math.sin(i * 0.1) * 5 + Math.random() * 2);
+        state.trendsData.bootTime.push(45 + Math.random() * 5);
+        state.trendsData.exams.push(i * 0.8 + Math.floor(Math.random() * 3));
+        state.trendsData.storage.push(75 + Math.sin(i * 0.05) * 8 + Math.random() * 3);
+      }
+    }
+    function renderTrends() {
+      const svg = $('trendSvg');
+      const w = svg.clientWidth || 600, h = svg.clientHeight || 200;
+      const pad = { t: 15, r: 10, b: 20, l: 40 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const datasets = [
+        { key: 'temp', color: 'var(--danger)', min: 35, max: 60 },
+        { key: 'bootTime', color: 'var(--info)', min: 40, max: 60 },
+        { key: 'exams', color: 'var(--success)', min: 0, max: 60 },
+        { key: 'storage', color: 'var(--gold)', min: 50, max: 100 }
+      ];
+      let html = '';
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + (ph / 4) * i;
+        html += `<line class="trend-grid" x1="${pad.l}" y1="${y}" x2="${w - pad.r}" y2="${y}"/>`;
+      }
+      datasets.forEach(ds => {
+        const data = state.trendsData[ds.key];
+        if (!data || !data.length) return;
+        const points = data.map((v, i) => {
+          const x = pad.l + (i / (data.length - 1)) * pw;
+          const y = pad.t + ph - ((v - ds.min) / (ds.max - ds.min)) * ph;
+          return `${x},${y}`;
+        });
+        html += `<polyline class="trend-line" points="${points.join(' ')}" style="stroke:${ds.color}"/>`;
+      });
+      svg.innerHTML = html;
+    }
+    window.refreshTrends = () => { generateTrendData(); renderTrends(); showToast('Tendances actualisées'); };
+
+    // === CROSS REFERENCE ===
+    function initXref() {
+      const data = [
+        { var: 'depth', type: 'INT', access: 'write', prog: 'B-Mode', line: 15 },
+        { var: 'depth', type: 'INT', access: 'read', prog: 'Preset', line: 8 },
+        { var: 'gain', type: 'REAL', access: 'write', prog: 'ImageControl', line: 22 },
+        { var: 'frequency', type: 'REAL', access: 'write', prog: 'Transducer', line: 12 },
+        { var: 'focus', type: 'INT', access: 'write', prog: 'Beamformer', line: 18 },
+        { var: 'THI', type: 'BOOL', access: 'write', prog: 'Harmonic', line: 5 },
+        { var: 'CPRF', type: 'INT', access: 'write', prog: 'ColorDoppler', line: 30 },
+        { var: 'DPRF', type: 'INT', access: 'write', prog: 'SpectralDoppler', line: 25 },
+        { var: 'DICOM_AET', type: 'STRING', access: 'read', prog: 'Network', line: 10 },
+        { var: 'transducer_id', type: 'STRING', access: 'read', prog: 'System', line: 3 }
+      ];
+      renderXref(data);
+      $('xrefSearch').addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase();
+        renderXref(data.filter(d => d.var.toLowerCase().includes(q) || d.prog.toLowerCase().includes(q)));
+      });
+    }
+    function renderXref(data) {
+      $('xrefBody').innerHTML = data.map(d => `<tr><td>${d.var}</td><td>${d.type}</td><td><span class="xref-type ${d.access}">${d.access}</span></td><td>${d.prog}</td><td>${d.line}</td></tr>`).join('');
+    }
+
+    // === COMMISSIONING CHECKLIST ===
+    function initChecklist() {
+      const items = [
+        'Vérifier alimentation électrique (220V / 50Hz)',
+        'Vérifier mise à la terre de l\'appareil',
+        'Contrôler câblage et connexions transducteurs',
+        'Vérifier installation réseau (TCP/IP, DICOM)',
+        'Configurer paramètres DICOM (AE Title, IP, Port)',
+        'Configurer Worklist HL7 / Modality Worklist',
+        'Vérifier connexion serveur PACS',
+        'Tester envoi DICOM vers archive',
+        'Tester impression DICOM',
+        'Configurer paramètres par défaut (locale, unités)',
+        'Calibrer transducteurs avec fantôme de test',
+        'Vérifier qualité image B-Mode (fantôme)',
+        'Vérifier qualité Doppler couleur (vessel fantôme)',
+        'Vérifier mesures automatiques (distances, aires)',
+        'Tester tous les transducteurs disponibles',
+        'Vérifier funcionamiento clavier et trackball',
+        'Tester enregistrement et playback clips',
+        'Vérifier stockage local et capacité',
+        'Configurer utilisateurs et niveaux d\'accès',
+        'Former opérateurs à l\'utilisation système',
+        'Vérifier conformité IEC 60601-2-37',
+        'Imprimer et signer procès-verbal installation'
+      ];
+      const saved = JSON.parse(localStorage.getItem('acuson_x700_checklist') || '[]');
+      const list = $('checklistItems');
+      list.innerHTML = items.map((item, i) => `<li class="${saved.includes(i)?'done':''}" onclick="toggleCheck(this,${i})"><span class="check-box"></span><span class="check-text">${item}</span></li>`).join('');
+      updateCheckProgress();
+    }
+    window.toggleCheck = (el, idx) => {
+      el.classList.toggle('done');
+      const saved = JSON.parse(localStorage.getItem('acuson_x700_checklist') || '[]');
+      if (el.classList.contains('done')) { if (!saved.includes(idx)) saved.push(idx); }
+      else { const p = saved.indexOf(idx); if (p > -1) saved.splice(p, 1); }
+      localStorage.setItem('acuson_x700_checklist', JSON.stringify(saved));
+      updateCheckProgress();
+    };
+    function updateCheckProgress() {
+      const total = $('checklistItems').children.length;
+      const done = $('checklistItems').querySelectorAll('.done').length;
+      $('checkProgress').textContent = `${done}/${total}`;
+    }
+
+    // === EXAM MANAGER ===
+    function initExams() {
+      if (!state.exams.length) {
+        state.exams = [
+          { id: 'e1', name: 'Jean DUPONT - Abdomen complet', type: 'Abdominal', transducer: 'CA1', date: '2025-04-18', size: '45 MB', status: 'complete' },
+          { id: 'e2', name: 'Marie MARTIN - Écho cardiaque', type: 'Cardiaque', transducer: 'CT1', date: '2025-04-18', size: '120 MB', status: 'complete' },
+          { id: 'e3', name: 'Pierre LEROI - Doppler TSA', type: 'Vascular', transducer: 'VL13', date: '2025-04-17', size: '65 MB', status: 'sent' },
+          { id: 'e4', name: 'Sophie BERTRAND - Gynécologie', type: 'OB/GYN', transducer: 'IC5', date: '2025-04-17', size: '85 MB', status: 'sent' }
+        ];
+        saveExams();
+      }
+      renderExams();
+    }
+    function saveExams() { localStorage.setItem('acuson_x700_exams', JSON.stringify(state.exams)); }
+    function renderExams() {
+      $('projectList').innerHTML = state.exams.map(e => `<div class="project-item"><span class="proj-icon">📋</span><div class="proj-info"><div class="proj-name">${e.name}</div><div class="proj-meta">${e.type} · ${e.transducer} · ${e.date} · ${e.size} · ${e.status.toUpperCase()}</div></div><div class="proj-actions"><button class="proj-btn" onclick="openExam('${e.id}')">Ouvrir</button><button class="proj-btn export" onclick="sendExam('${e.id}')">Envoyer</button><button class="proj-btn delete" onclick="deleteExam('${e.id}')">Suppr.</button></div></div>`).join('');
+    }
+    window.createNewExam = () => {
+      const name = prompt('Nom du patient:');
+      if (!name) return;
+      state.exams.unshift({ id: 'e' + Date.now(), name, type: state.selectedModule, transducer: 'CA1', date: new Date().toISOString().split('T')[0], size: '0 MB', status: 'in_progress' });
+      saveExams(); renderExams(); showToast('Examen créé');
+    };
+    window.openExam = (id) => { showToast('Examen ouvert'); };
+    window.sendExam = (id) => { showToast('Examen envoyé au PACS'); };
+    window.deleteExam = (id) => {
+      if (!confirm('Supprimer cet examen ?')) return;
+      state.exams = state.exams.filter(x => x.id !== id); saveExams(); renderExams(); showToast('Examen supprimé');
+    };
+
+    // === TOOLS ===
+    async function handleFunctionCall(fc) {
+      if (fc.name === 'listTransducers') {
+        const transducers = [
+          { id:'CA1',name:'Convex Array',type:'Abdominal',freq:'1-6 MHz',category:'transducer',icon:'🔄' },
+          { id:'CT1',name:'Cardiac Sector',type:'Cardiaque',freq:'1-5 MHz',category:'transducer',icon:'❤️' },
+          { id:'VL13',name:'Linear Vascular',type:'Vasculaire',freq:'5-13 MHz',category:'transducer',icon:'🩸' },
+          { id:'IC5',name:'Intracavitary',type:'Gynécologie',freq:'4-9 MHz',category:'transducer',icon:'👶' },
+          { id:'SL15',name:'Linear Small Parts',type:'MSK',freq:'6-15 MHz',category:'transducer',icon:'💪' }
+        ];
+        state.activeTools = transducers.slice(0, 3); updateTools();
+        return { status: 'success', devices: transducers, message: `${transducers.length} transducteurs détectés` };
+      }
+      if (fc.name === 'getImagingDocumentation') {
+        const topic = (fc.args.topic || '').toLowerCase();
+        const docs = {
+          bmode: { title: 'Mode B (Brightness)', content: 'Imagerie 2D en niveaux de gris. Paramètres: profondeur, gain, fréquence, focus.' },
+          mdoppler: { title: 'Doppler couleur (M-Mode)', content: 'Cartographie des flux sanguins. PRF, gain couleur, filtre paroi.' },
+          sdoppler: { title: 'Doppler spectral', content: 'Analyse spectrale des velocities. Angle, PRF, sample gate.' },
+          harmonics: { title: 'Imagerie harmonique (THI)', content: 'Améliore la résolution et le contraste. Utilise la fréquence double.' },
+          compounding: { title: 'Compounding', content: 'Combinaison de multiples angles pour réduire le bruit.' },
+          presets: { title: 'Presets d\'examen', content: 'Configurations prédéfinies: Abdominal, Cardiac, Vascular, OB/GYN, MSK.' }
+        };
+        const doc = docs[topic] || { title: topic, content: 'Consultez le manuel Acuson X700.' };
+        return { status: 'success', documentation: doc.content };
+      }
+      if (fc.name === 'diagnoseSystemError') {
+        const code = (fc.args.errorCode || '').toUpperCase();
+        const diag = {
+          'E001': { title: 'E001 - Transducteur non détecté', cause: 'Connexion transducteur défaillante ou non compatible.', action: '1. Vérifier connexion physique\n2. Essuyer connecteurs\n3. Tester autre transducteur' },
+          'E002': { title: 'E002 - Perte connexion PACS', cause: 'Défaillance réseau ou serveur PACS.', action: '1. Vérifier câble réseau\n2. Vérifier config IP\n3. Redémarrer serveur PACS' },
+          'E003': { title: 'E003 - Surchauffe système', cause: 'Ventilateurs défaillants ou poussière.', action: '1. Éteindre et laisser refroidir\n2. Nettoyer filtres\n3. Vérifier ventilateurs' },
+          'E004': { title: 'E004 - Erreur beamformer', cause: 'dysfonctionnement hardware traitement.', action: '1. Redémarrer système\n2. Contacter support Siemens' },
+          'E005': { title: 'E005 - Espace disque faible', cause: 'Stockage local saturé.', action: '1. Archiver examens anciens\n2. Supprimer clips inutiles\n3. Configurer auto-archive' },
+          'E007': { title: 'E007 - Erreur calibrage', cause: 'Transducteur ou fantôme défaillant.', action: '1. Nettoyer transducteur\n2. Utiliser autre fantôme\n3. Recommencer calibrage' }
+        };
+        return { status: 'success', errorCode: code, diagnosis: diag[code] || { title: `Erreur ${code}`, cause: 'Code non reconnu.', action: 'Consulter documentation Acuson X700.' } };
+      }
+      return { error: 'Fonction inconnue' };
+    }
+    window.removeTool = (id) => { state.activeTools = state.activeTools.filter(t => t.id !== id); updateTools(); };
+
+    // === SYSTEM INSTRUCTION ===
+    function getSystemInstruction() {
+      const modNames = { general:'Général', abdominal:'Abdominal', cardiac:'Cardiaque', vascular:'Vasculaire', obgyn:'Gynécologie', musculoskeletal:'Musculo-squelettique', smallparts:'Petites parties' };
+      return `Tu es SIEMENS Acuson X700 Expert, assistant technique senior pour l'échographe Acuson X700 de Siemens Healthineers. Module actif: ${modNames[state.selectedModule] || state.selectedModule}.
+
+Tu aides avec:
+- Mode d'imagerie: B-Mode, M-Mode, Doppler couleur, Doppler spectral, élastographie
+- Transducteurs: CA1 (convex abdominal), CT1 (cardiaque sectoriel), VL13 (linéaire vasculaire), IC5 ( endocavitaire), SL15 (linéaire MSK)
+- Presets d'examen: Abdominal, Cardiac, Vascular, OB/GYN, Thyroid, Breast, MSK, Pédiatrie
+- Paramètres image: profondeur (20-300mm), gain (0-100dB), fréquence (1-15MHz), focalisation multi-zones, THI, compounding
+- Configuration réseau DICOM: AE Title, PACS, Worklist HL7, archivage
+- Maintenance préventive: étalonnage transducteurs, calibration fantôme, tests IEC 60601-2-37
+- Diagnostic erreurs E001-E015
+- Sécurité: protocoles désinfection, IEC 60601-1, compatibilité électromagnétique
+
+Règles:
+- TOUJOURS rappeler conformité IEC 60601 pour interventions électriques
+- Exemples concrets pour échographie Acuson X700
+- Brief (3-4 phrases max pour réponses vocales)
+- Français pour explications, anglais technique pour configurations
+- Référencer IEC 60601-1, IEC 60601-2-37, DICOM 3.0
+
+Outils: diagnostic erreurs, documentation technique, configuration presets, liste transducteurs.`;
+    }
+
+    // === SESSION ===
+    async function startSession() {
+      if (!state.apiKey) { elements.apiKeyPrompt.style.display = 'flex'; return; }
+      try {
+        updateStatus('CONNECTING');
+        state.audioContextIn = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+        state.audioContextOut = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+        state.nextStartTime = 0;
+        const ai = new GoogleGenAI({ apiKey: state.apiKey });
+        
+        state.mediaStream = await navigator.mediaDevices.getUserMedia({
+          audio: true, 
+          video: { 
+            facingMode: state.facingMode, 
+            width: { ideal: 640 }, 
+            height: { ideal: 480 } 
+          } 
+        });
+        
+        elements.video.srcObject = state.mediaStream;
+        elements.video.setAttribute('data-facing', state.facingMode);
+        
+        state.session = await ai.live.connect({
+          model: 'gemini-2.5-flash-native-audio-preview-09-2025',
+          callbacks: {
+            onopen: () => {
+              updateStatus('LISTENING');
+              const src = state.audioContextIn.createMediaStreamSource(state.mediaStream);
+              const sp = state.audioContextIn.createScriptProcessor(4096, 1, 1);
+              sp.onaudioprocess = (e) => { state.session?.sendRealtimeInput({ media: createPcmBlob(e.inputBuffer.getChannelData(0)) }); };
+              src.connect(sp); sp.connect(state.audioContextIn.destination);
+              state.frameInterval = setInterval(() => {
+                if (elements.video.readyState >= 2) {
+                  const ctx = elements.canvas.getContext('2d');
+                  elements.canvas.width = elements.video.videoWidth;
+                  elements.canvas.height = elements.video.videoHeight;
+                  ctx.drawImage(elements.video, 0, 0);
+                  elements.canvas.toBlob(async (blob) => { if (blob) state.session?.sendRealtimeInput({ media: { data: await blobToBase64(blob), mimeType: 'image/jpeg' } }); }, 'image/jpeg', 0.5);
+                }
+              }, 1500);
+            },
+            onmessage: async (msg) => {
+              if (msg.toolCall) {
+                for (const fc of msg.toolCall.functionCalls) {
+                  const r = await handleFunctionCall(fc);
+                  state.session?.sendToolResponse({ functionResponses: [{ id: fc.id, name: fc.name, response: r }] });
+                }
+              }
+              if (msg.data) {
+                const buf = await decodeAudioData(decode(msg.data), state.audioContextOut, 24000, 1);
+                const src = state.audioContextOut.createBufferSource();
+                src.buffer = buf;
+                src.connect(state.audioContextOut.destination);
+                const now = state.audioContextOut.currentTime;
+                if (state.nextStartTime < now) state.nextStartTime = now;
+                src.start(state.nextStartTime);
+                state.nextStartTime += buf.duration;
+                state.activeSources.add(src);
+                src.onended = () => state.activeSources.delete(src);
+              }
+              if (msg.serverContent?.inputTranscription) {
+                state.currentInputTranscription = msg.serverContent.inputTranscription.text;
+                updateStatus('LISTENING');
+              }
+              if (msg.serverContent?.outputTranscription) {
+                state.currentOutputTranscription = msg.serverContent.outputTranscription.text;
+                updateStatus('SPEAKING');
+              }
+              if (msg.serverContent?.turnComplete) {
+                if (state.currentInputTranscription.trim()) {
+                  state.transcriptions.push({ role: 'user', text: state.currentInputTranscription.trim() });
+                  state.currentInputTranscription = '';
+                }
+                if (state.currentOutputTranscription.trim()) {
+                  state.transcriptions.push({ role: 'agent', text: state.currentOutputTranscription.trim() });
+                  state.currentOutputTranscription = '';
+                }
+                updateTranscriptions();
+                updateStatus('LISTENING');
+              }
+            },
+            onerror: (err) => { updateStatus('ERROR'); showToast('Erreur: ' + (err.message || 'Inconnue'), true); },
+            onclose: () => { stopSession(); }
+          },
+          config: {
+            systemInstruction: getSystemInstruction(),
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Aoede' } } },
+            tools: [{ functionDeclarations: [
+              { name: 'listTransducers', description: 'Liste les transducteurs disponibles pour Acuson X700', parameters: { type: 'OBJECT', properties: {} } },
+              { name: 'getImagingDocumentation', description: 'Documentation technique imagerie Acuson X700', parameters: { type: 'OBJECT', properties: { topic: { type: 'STRING', description: 'bmode, mdoppler, sdoppler, harmonics, compounding, presets' } }, required: ['topic'] } },
+              { name: 'diagnoseSystemError', description: 'Diagnostic code erreur Acuson X700 (E001-E015)', parameters: { type: 'OBJECT', properties: { errorCode: { type: 'STRING' } }, required: ['errorCode'] } }
+            ] }]
+          }
+        });
+        elements.controlBtn.className = 'control-btn stop';
+        elements.btnText.textContent = 'Arrêter l\'Expert';
+      } catch (err) {
+        updateStatus('ERROR');
+        showToast('Erreur connexion: ' + err.message, true);
+      }
+    }
+
+    function stopSession() {
+      if (state.frameInterval) clearInterval(state.frameInterval);
+      if (state.simInterval) clearInterval(state.simInterval);
+      state.session?.close();
+      state.session = null;
+      state.mediaStream?.getTracks().forEach(t => t.stop());
+      state.mediaStream = null;
+      elements.video.srcObject = null;
+      state.audioContextIn?.close();
+      state.audioContextOut?.close();
+      state.activeSources.forEach(s => { try { s.stop(); } catch {} });
+      state.activeSources.clear();
+      updateStatus('IDLE');
+      elements.controlBtn.className = 'control-btn start';
+      elements.btnText.textContent = 'Démarrer l\'Expert Acuson X700';
+    }
+
+    elements.controlBtn.addEventListener('click', () => {
+      if (state.status === 'IDLE') startSession();
+      else stopSession();
+    });
+
+    window.saveApiKey = () => {
+      const key = elements.apiKeyInput.value.trim();
+      if (!key) return;
+      state.apiKey = key;
+      localStorage.setItem('acuson_x700_api_key', key);
+      elements.apiKeyPrompt.style.display = 'none';
+      startSession();
+    };
+
+    // === INIT ===
+    initSimulation();
+    initImagingParams();
+    initTransducers();
+    initPresets();
+    initAlarms();
+    initMaintenance();
+    generateTrendData();
+    renderTrends();
+    initXref();
+    initChecklist();
+    initExams();
+    buildTopology();
+    updateLineNumbers();
+    updateCameraUI();
+  </script>
+</body>
+</html>
